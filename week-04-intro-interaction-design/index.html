@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: only dark">
+  <head>
+    <title>week-04-intro-interaction-design</title>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<script type="importmap">
+{
+  "imports": {
+    "d3-force": "https://cdn.jsdelivr.net/npm/d3-force@3.0.0/+esm",
+    "d3-selection": "https://cdn.jsdelivr.net/npm/d3-selection@3.0.0/+esm",
+    "d3-zoom": "https://cdn.jsdelivr.net/npm/d3-zoom@3.0.0/+esm",
+    "d3-drag": "https://cdn.jsdelivr.net/npm/d3-drag@3.0.0/+esm"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+
+<script async type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true });
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js" integrity="sha512-hpZ5pDCF2bRCweL5WoA0/N1elet1KYL5mx3LP555Eg/0ZguaHawxNvEjF6O3rufAChs16HVNhEc6blF/rZoowQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-sv0slik/5O0JIPdLBCR2A3XDg/1U3WuDEheZfI/DI5n8Yqc3h5kjrnr46FGBNiUAJF7rE4LHKwQ/SoSLRKAxEA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script>
+    // Create callout icons
+    window.addEventListener("load", () => {
+        document.querySelectorAll(".callout").forEach((elem) => {
+            const icon = getComputedStyle(elem).getPropertyValue('--callout-icon');
+            const iconName = icon && icon.trim().replace(/^lucide-/, "");
+
+            if (iconName) {
+                const calloutTitle = elem.querySelector(".callout-title");
+
+                if (calloutTitle) {
+                    const calloutIconContainer = document.createElement("div");
+                    const calloutIcon = document.createElement("i");
+
+                    calloutIconContainer.appendChild(calloutIcon);
+                    calloutIcon.setAttribute("data-lucide", iconName);
+                    calloutIconContainer.setAttribute("class", "callout-icon");
+                    calloutTitle.insertBefore(calloutIconContainer, calloutTitle.firstChild);
+                }
+            }
+        });
+
+        lucide.createIcons();
+
+        // Collapse callouts
+        Array.from(document.querySelectorAll(".callout.is-collapsible")).forEach((elem) => {
+            elem.querySelector('.callout-title').addEventListener("click", (event) => {
+                if (elem.classList.contains("is-collapsed")) {
+                    elem.classList.remove("is-collapsed");
+                } else {
+                    elem.classList.add("is-collapsed");
+                }
+            });
+        });
+    });
+</script>
+
+
+<script defer src="https://fastly.jsdelivr.net/npm/@alpinejs/persist@3.11.1/dist/cdn.min.js"></script>
+<script defer src="https://fastly.jsdelivr.net/npm/alpinejs@3.11.1/dist/cdn.min.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism-okaidia.min.css" integrity="sha512-mIs9kKbaw6JZFfSuo+MovjU+Ntggfoj8RwAmJbVXQ5mkAX5LlgETQEweFPI18humSPHymTb5iikEOKWF7I8ncQ==" crossorigin="anonymous" referrerpolicy="no-referrer" async>
+<script src="https://fastly.jsdelivr.net/npm/whatwg-fetch@3.6.2/dist/fetch.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" async></script>
+    <link href="/styles/obsidian-base.css" rel="stylesheet">
+    <link href="/styles/_theme.d92311c2.css" rel="stylesheet">
+
+<link href="/styles/digital-garden-base.css" rel="stylesheet">
+
+<link href="/styles/custom-style.css" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+
+
+
+
+<style></style>
+
+    
+    
+    
+    
+  </head>
+  
+    
+
+    
+    
+    
+  
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" style="text-decoration: none;">
+                
+                    <h1 style="margin: 15px !important;">Digital Garden</h1>
+                
+            </a>
+        </div>
+        <div class="navbar-actions">
+            
+
+            
+<button type="button" class="page-panel-toggle" aria-controls="page-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+    <i data-lucide="panel-right"></i>
+</button>
+
+        </div>
+    </nav>
+    
+
+
+
+    
+      <header>
+        
+        <div class="header-meta">
+          
+        </div>
+      
+      
+      
+      
+      </header>
+      
+      
+      
+      
+      <h1 id="intro-to-interaction-design" tabindex="-1">Intro to interaction design</h1>
+<ul>
+<li>Erik Dahl (<a href="https://www.dahl.studio/" target="_blank" class="external-link">https://www.dahl.studio/</a>)</li>
+<li>Anthropologist, independent, been teaching at CIID since 2018</li>
+</ul>
+<hr>
+<h1 id="day-01" tabindex="-1">Day 01</h1>
+<p>who am I?</p>
+<p>what do I hope to get out of this week?</p>
+<ul>
+<li>what's the grammer or communication</li>
+</ul>
+<p>what is interaction design for me?</p>
+<ul>
+<li>any communication b/w two faces</li>
+</ul>
+<p>what is an example of an interaction?</p>
+<ul>
+<li>operating an oven</li>
+<li>chatting with a chatbot</li>
+</ul>
+<p>it's the language<br>
+we would be focusing on computational design than. many of the interactions would be</p>
+<p>goal: the platform for myself to build upon</p>
+<p>interaction</p>
+<p>Edic: capitalism / interaction designs has been coopted by corporations. design is not art, by nature, it's made to be 'used' for others. there's tension b/w things we are making does not need to be coopted</p>
+<p>interaction vs industrial - having a computational capability is something that interaction focuses on vs industrial</p>
+<h2 id="history-of-interaction-design" tabindex="-1">History of Interaction Design</h2>
+<p><a href="https://youtu.be/yJDv-zdhzMY?si=YygepN5DYz4v_Trd" target="_blank" class="external-link">Douglas Engelbart mother of all demos</a></p>
+<p><a href="https://www.youtube.com/watch?v=6orsmFndx_o" target="_blank" class="external-link">Ivan Sutherland Sketch</a>- allowing the human to do most basic things and then the computation fixes and system augmenting human capabilities. uses compass as a metaphor to instruct drawing</p>
+<p>a computational system also has limited capabilities, but it has the ability to simulate something in order for the person to percieve (almost like magic)</p>
+<p>the first mouse. it occurred to him (transferred knowledge) from somewhere</p>
+<p>alan kay - xerox parc</p>
+<p>mac / apple</p>
+<p>ubiquitous computing -</p>
+<p>bill verplank - 3 main questions to (interaction )</p>
+<ol>
+<li>how do you &quot;do&quot;? buttons(binary)/handles(continuous)</li>
+<li>how do you &quot;feel&quot;? hot(exact information)/cold(ambiguious) reference:</li>
+<li>how do you &quot;know&quot;? map(allowing exploration)/path(direct instruction) - an understanding of how the system works</li>
+</ol>
+<p><strong>how the system works and elements for designing an interaction for a system</strong><br>
+metaphor based relationship - use verb based metaphors vs noun based metaphor<br>
+there are multiple elements of a system that as a designer, I would need to consider and choose which one would fit best for the user and the context/situation.</p>
+<p><strong>Core interaction loop</strong></p>
+<ol>
+<li>trigger - a cue for the user to take action eg: could be internal need, visual cue (advert) or even a task given/prompted</li>
+<li>action - the input provided by the subject that was caused by the trigger</li>
+<li>feedback - the response that the system provides after the action has been taken</li>
+<li>reward/outcome - a series of actions &amp; feedback would eventually come towards a larger reward or outcome (completed or mid-stage etc.)</li>
+<li>progress/investment - a log/history of the entire sequence or iteration. Can be used for analysis or debugging purposes</li>
+</ol>
+<p>In this loop, there are frictions that can hamper the interaction, usually</p>
+<ol>
+<li>Cognitive friction - mental fatigue or there's too much to think and unclear</li>
+<li>Operational friction - system isn't able to deliver at the pace, or extra/hidden information and interactions, errors or bugs</li>
+<li>Emotional friction - when there's no reward, when progress isn't visible or clear</li>
+</ol>
+<p><strong>Leban movement analysis</strong></p>
+<h2 id="design-brief" tabindex="-1">Design Brief</h2>
+<hr>
+<h1 id="notes-my-thoughts" tabindex="-1">Notes / My Thoughts</h1>
+<p>Overall, it was an intense start to this week. The brief instigated us to think about</p>
+<blockquote>
+<p>Design and prototype and interactive “computational” artefact related to your experience adjusting to life at CIID as a temporarily remote student while the rest of the cohort is in Bergamo.</p>
+</blockquote>
+<p>Now, given a situation or brief like this, the first question that comes to mind is &quot;How do I go about thinking about this&quot;? This was a brain explosion situation where a lot of things came to mind. Past conversations, some little exposure to design thinking methods or just plain and simple, my own way. So, I consciously had to shift gears to think about this more &quot;structurally&quot; that was not my own way.</p>
+<h2 id="step-01-ask-questions" tabindex="-1">Step 01 - Ask questions</h2>
+<p>This step is usually called as observation, research and gathering some real data about this brief to question my assumptions. So a bunch of questions come to mind. The key here is really to understand the 'why' to generic statements</p>
+<p>In this particular scenario, it made sense to ask questions (interivew as a research method). For a different brief, I probably would have used a different method - whatever begged to be seen/extracted. There are many methods of research, from qualitative to quantitative, interview to observation using photo/video or surveys, to google analytics or even heat maps. There are many ways to see and gather observations. For this particular brief interviewing someone made best sense. (side note: I'll write more about what mix/match of methods best fit a brief)</p>
+<ol>
+<li>How do you <strong>feel</strong> joining CIID remotely?</li>
+<li>What has your <strong>daily schedule</strong> affected since attending CIID remotely?</li>
+<li>What are some <strong>advantages/disadvantages</strong> of doing the programme remotely?</li>
+</ol>
+<p>These are starting points to begin with and then usually I followed it up with questions like</p>
+<ol>
+<li>
+<p>What is causing you to fee <strong>feel</strong> [that way]?</p>
+</li>
+<li>
+<p>Why are you <strong>feeling</strong> [that way]?</p>
+</li>
+<li>
+<p>Were you expecting to <strong>feel</strong> [that way]?<br>
+...</p>
+</li>
+<li>
+<p>Tell me more about how your <strong>daily schedule</strong> was before CIID?</p>
+</li>
+<li>
+<p>Can you be more specific about [changed <strong>schedule</strong>] and why might it be concerning?<br>
+...</p>
+</li>
+<li>
+<p>What were some of the unexpected <strong>advantages</strong> that you didn't foresee?</p>
+</li>
+<li>
+<p>Why is it a <strong>disadvantage</strong> [for that thing]?<br>
+...</p>
+</li>
+</ol>
+<p>I still feel, these are fairly unstructured set of questions, but more about being generally curious (i.e. my-way). The questions have to elicit &quot;specific&quot; points from the participant. The general points like &quot;I am not enjoying doing this remotely&quot; - is not a feedback that you can make sense from. There needs to be enough clues for diagnosis.</p>
+<p><strong>Example feedback</strong></p>
+<p>&quot;unable to connect with people at a personal level (staff, students &amp; seniors) no freeflow/unstructured conversations&quot;</p>
+<blockquote>
+<p>While that statement being true, we want you to break the problem into the smaller components, so it's easier to eventually ideate for those. You probebly won't be able to design one artifact that will solve all your issues, but you can design one that solve one specific aspect - Jose</p>
+</blockquote>
+<p>A better question would have been to not have assumptions about <code>unable to connect</code> or be more clear about <code>personal level</code> and understanding differently for different groups like staff, students and seniors. Lastly being more clear about what they mean by <code>freeflow</code> or <code>unstructured</code>.</p>
+<p>A good tip is to anchor them to a specific 'time, action and person'</p>
+<p>Q: Can you tell me about why you were unable to connect with a staff from CIID? How did that happen? (<em>trying to ground them into a specific situation</em>)<br>
+Q: Have you tried having a casual conversation with another student? how did it go like? (<em>regarding <code>no unstructured conversations</code> ground and concretise</em>)<br>
+Q: What does a typical conversation with a staff look like? How would that conversation go if you were in person with them? (<em>regarding <code>freeflow/unstructured conversations</code></em>)</p>
+<p>There's no wrong answer, there probably is only a wrong question. 🤷‍♂️ These questions would have triggered better responses, more specific ones that can be inferred.</p>
+<h2 id="step-02-synthesise-the-feedback-and-amp-interpret" tabindex="-1">Step 02 - Synthesise the feedback &amp; Interpret</h2>
+<p><strong>Cluster them</strong><br>
+Generally, when there's enough responses that are good, it would make this step easier to cluster into patterns. These groupings could be logical or categorical - it could also be scaled. I wonder what it would be like to group them on a standard deviation graph to identify commonalities as well as outliers. This part of the process has a name for it - affinity mapping (what seems similar ref: universal methods of design)</p>
+<p><strong>Deriving an insight</strong><br>
+Here's the part where you unearth, uncover through interpreting the sentence/groupings/themes. The interpretation should state &quot;my&quot; interpretation of why that feedback was given in the first place. This is better done than said, needs practice. A more structured way to interpret is using this</p>
+<ol>
+<li>Observation: what happened or was said, with no interpretation. Eg: &quot;The remote student only learns about the decisions made when someone says ‘as we discussed.’&quot;</li>
+<li>Pattern/Cluster/Theme: the same thing recurring across people or clusters. &quot;Four of seven students learn about changes only after the fact.&quot;</li>
+<li>Interpretation (the &quot;why&quot;): the underlying need, belief, or mechanism that explains the pattern is something is comes from my assumptions/beliefs. In this case, it would be &quot;The remote students don’t know what they don’t know, so they can’t ask or assume.&quot;</li>
+<li>Insight: a statement that combines the pattern and the why, usually with a tension, and that opens a design question. It should be framed as “so what”, not “so build this”.</li>
+</ol>
+<p>An insight should tell you 'what' is true and 'why'. Some ways to validate a good insight:</p>
+<ul>
+<li>Can I point to at least 3 people and 2 clusters? If not, it’s a hunch.</li>
+<li>Would a team member be surprised? If not, dig deeper into the why.</li>
+<li>Could I swap “remote students” for any group and it still works? If so, it’s too generic.</li>
+<li>Does it contain a solution? If so, strip the solution out and see what’s left.</li>
+<li>Does it name a tension? If not, look for what the student is trading off.</li>
+</ul>
+<h2 id="step-03-frame-how-might-we" tabindex="-1">Step 03 - Frame how-might-we</h2>
+How might we <br>
+for <br>
+in <br>
+that &lt;goal/intent/feeling/outcome&gt;
+<p>The framing is essentially, taking the insight and framing it such a way that it is able to identify. The first 2 should MUST be defined, the rest are optional and good to have</p>
+<ol>
+<li>✅ <strong>Action</strong> - the action that is required to be taken in order to achieve the goal (2)</li>
+<li>✅ <strong>Goal/Intent</strong> - what is the user trying to achieve and what's the intent behind doing the action - This basically should align from the data gathered earlier from which you derived the insight</li>
+<li>⚠️ <strong>Context</strong> - if you are able to explain a context in which the user would be using it, that's great</li>
+<li>⚠️ <strong>Type of Person</strong> - if you are able to define the persona/person for whom you are solving it, that's great</li>
+</ol>
+<p>This is crucial because, it's essentially going to act at as a starting point from where you'll ideate, generate ideas, brain storm etc.</p>
+<hr>
+<h1 id="day-02" tabindex="-1">Day 02</h1>
+<h2 id="know-do-feel" tabindex="-1">Know-Do-Feel</h2>
+<p>We started seeing bill verplank's framework of breaking down the elements of an interaction. Generally started off by understanding the 'know-do-feel' interaction loop. According to Bill Verplank, there are 3 main questions that an interaction designer needs to ask:</p>
+<p><strong>Do</strong><br>
+It starts by attracting the user to 'do' and perform an action using the example of</p>
+<ol>
+<li>button - a more binary action that only has 2 states</li>
+<li>handle - a way to maniupulate the input in a more discrete way, more than just binary - a way to 'handle' and control the input in a more nuanced way</li>
+</ol>
+<p><strong>Feel</strong><br>
+Usually after the user 'does' something, the feedback from the system is how it would make the user 'feel' something. These are generally categorised in</p>
+<ol>
+<li>cold - a more open ended response where the user needs to spend sometime in interpreting the response (invokes participation)</li>
+<li>hot - a more direct response that would make the user get a reponse without much interpretation (high-sensory/spoon-fed)<br>
+Best products have 'cool' attractors to engage new visitors as well as definitive 'hot' information that provide clear information and outputs</li>
+</ol>
+<p><strong>Know</strong><br>
+The combination of doing and feeling, would then trigger the user to understand the system by 'knowing' it better. It's the mental-model that the system creates in the user's head by the above 'doing' and 'feeling' by interacting with the system. Here there are two kinds of mental models that could be created generally</p>
+<ol>
+<li>map - some problems require maps, where landmarks and layout of the solution help communicate the user how to navigate. Good for empowering the user to chart own's path</li>
+<li>path - some problems require a predetermined set of steps that the user can follow. Good for consistent repetitive workflow</li>
+</ol>
+<h2 id="interaction-design-process-framework" tabindex="-1">Interaction design process framework</h2>
+<p>A useful framework to break down an interaction design problem into it's components. Generally consisting of</p>
+| IDEA  | METAPHOR | MODEL | DISPLAY |      --&gt; motivation | meaning | models | mappings            
+| ERROR | SCENARIO | TASK  | CONTROL |      --&gt; observation | invention | engineering | appearance  
+<p>This framework is useful after defining a specific problem statement in mind (after defining the HMW).</p>
+<p><img src="/img/user/assets/w3-d2-image.png" alt="bill-verplank-interaction-design-process-framework"></p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=2lXh2n0aPyw" target="_blank" class="external-link">https://www.youtube.com/watch?v=2lXh2n0aPyw</a> - how can we get more people to choose the stairs by making it fun to do?</li>
+<li><a href="https://vimeo.com/40980676" target="_blank" class="external-link">https://vimeo.com/40980676</a> - how can a boring footpath area be more fun and attract crowd to spend more time there.</li>
+</ul>
+<h3 id="feedback" tabindex="-1">Feedback</h3>
+<p><strong>Start</strong></p>
+<ul>
+<li>I feel you seem be missing the point at times, about what needs to be done</li>
+<li>It would help for you to listen more openly, with an open mind</li>
+<li>maybe take some time to unlearn and get some fresher perspective rather than relying on past experience at times</li>
+</ul>
+<p><strong>Continue</strong></p>
+<ul>
+<li>to be confident about your past experience and draw anecdotes from it</li>
+<li>to reach out to others whenever they might need help (thanks for that)</li>
+<li>be expressive about your thoughts. I think you are pretty direct in sharing your thoughts, which is great</li>
+</ul>
+<p><strong>Stop</strong></p>
+<ul>
+<li>thinking that this course might not be worth it, there's still something you can learn even though it might be repetitive</li>
+</ul>
+<p><strong>feedback for Vivek from Rishi</strong></p>
+<ul>
+<li>don't compete with them</li>
+<li>stop saying it's fine and that it's bothering us</li>
+<li>don't push yourself so much that it starts affecting the collobration, work that I am doing</li>
+<li>dont' be too hard on yourself, chill a bit</li>
+</ul>
+<p>let's share our personal contracts with each other</p>
+<hr>
+<h1 id="day-03" tabindex="-1">Day 03</h1>
+<h2 id="feedback-on-the-interaction-design-framework" tabindex="-1">Feedback on the interaction design framework</h2>
+<ul>
+<li>a lot of notes taken on figma</li>
+</ul>
+<h2 id="design-principles" tabindex="-1">Design principles</h2>
+<p><a href="https://uxdesign.cc/ux-psychology-principles-seven-fundamental-design-principles-39c420a05f84" target="_blank" class="external-link">Don norman's principles</a></p>
+<ol>
+<li>Discoverability - just by looking at something, what do you assume it can do</li>
+<li>Feedback - how does the system communicate when the user interacts with it, the way the system is giving a feedback</li>
+<li>Mental Model - eg: a digital (apple) pen uses the model of a real pencil that has an eraser at the top of it. Thus, the digial pen trying to replicate that model of flipping it to erase it on the digital screen</li>
+<li>Affordance - the relationship b/w human vs the object. eg: does the object invite you to interact with it and how?</li>
+<li>Signifier - using communication to notify the user about taking some action</li>
+<li>Mapping - relationship b/w control &amp; feedback/action'</li>
+</ol>
+<h2 id="leban-s-framework" tabindex="-1">Leban;s framework</h2>
+<ul>
+<li><a href="https://www.erikdahl.io/writing/2016/4/19/embodied-interactions-and-emotions" target="_blank" class="external-link">https://www.erikdahl.io/writing/2016/4/19/embodied-interactions-and-emotions</a></li>
+</ul>
+<p>What if there were notations, just like in music, but also for dancing? The link (article) above written by Erik, explores the connection between the human body movement and emotion. The Laban's framework was originally designed for dancing, but Erik explored how this would also fit into &quot;physicality or posture of product design&quot;.<br>
+The framework especially was divided into 3 main factors</p>
+<ol>
+<li>Weight = Light  ↔️ Strong</li>
+<li>Space  = Direct ↔️ Indirect</li>
+<li>Time   = Sudden ↔️ Sustained</li>
+</ol>
+<p>Particularly, I feel, this framework might be useful is in situations where there're movement based interactions. It could also be applied to analyse, interaction animations or animations in general. I wonder how these are applied to mathematical functions and bezer curved functions that are used for interactions on the web. I intend to write about this sometime soon/someday. Although it seems like giving these funtions, a more human name using this framework. Sort of like a guide for people to use appropriate function based on a specific use case.</p>
+<h2 id="bodystorming" tabindex="-1">Bodystorming</h2>
+<ul>
+<li><em>something that happened in the Atrium</em></li>
+</ul>
+<h2 id="sketching-storyboarding-and-prototyping" tabindex="-1">Sketching, Storyboarding and Prototyping</h2>
+<p><strong>Prototyping</strong></p>
+<ul>
+<li>Spend least amount of time and resources to make a prototype</li>
+<li>Always have a compass (a question that we are trying to answer) when prototyping - so that it actually adds value in solving the problem rather than focusing on something else like - <em>how it looks</em></li>
+<li>Time box prototyping. Time is different from the compass, the compass defines the direction and the time defines the how fast you want to get there</li>
+<li>a model is specifically different from a prototype. The diff is, model describes the setting/setup of the product where as the prototype allows someone to use/play with the</li>
+</ul>
+<p><strong>Storyboarding</strong></p>
+<ul>
+<li>a visual representation of someone interacting with the prototype/product</li>
+<li>can be used to</li>
+</ul>
+<p><strong>Flows &amp; Timelines</strong></p>
+<ul>
+<li>A tool to detail out the interaction for a fairly complex set of interaction</li>
+<li>A flow map and states of the interaction</li>
+</ul>
+<hr>
+<h1 id="references" tabindex="-1">References</h1>
+<ul>
+<li>Leban movement analysis - to understand human behaviour through their movement like body, effort, shape and space</li>
+<li>universal methods of design</li>
+<li>interaction aesthetics: <a href="https://boxesandarrows.com/foundations-of-interaction-design/" target="_blank" class="external-link">https://boxesandarrows.com/foundations-of-interaction-design/</a>. In order to have any sort of productive discussion about aesthetics we need to start by understanding our language, how can we describe aesthetic and formal aspects of a solution in a way that others will understand</li>
+<li><a href="https://uxdesign.cc/ux-psychology-principles-seven-fundamental-design-principles-39c420a05f84" target="_blank" class="external-link">https://uxdesign.cc/ux-psychology-principles-seven-fundamental-design-principles-39c420a05f84</a> - 7 design principles</li>
+</ul>
+<hr>
+<h1 id="some-ideas" tabindex="-1">Some Ideas</h1>
+<ul>
+<li>small intelligences: eg: a cardboard box having some intelligence that is 'closed' or 'being kicked around' or if it's full/empty' etc. making dumb objects into smarter objects that then has the ability to 'interact' to others</li>
+<li></li>
+</ul>
+<p>Erik definitely pushed us in newer directions and beyond by asking many questions. Be shameless in asking every detail of the interaction.. which is out of my comfort zone, which are the things I need to answer for a product that I am designing. Also, get feedback surely</p>
+<p><strong>Challenging</strong></p>
+<ul>
+<li>was definitely very exhausting working with Rishi - trying to convince and sticking to the framework (or making him)</li>
+<li>just complicating things and not sticking to the framework, coming up with new ideas and new direction every now and then - fcking exhausting</li>
+</ul>
+<p><strong>Take away</strong></p>
+<ul>
+<li>Miscommunication, team-discipline and open-ness</li>
+<li>We should have split our tasks in a linear fashion rather than both doing all tasks simultaneously</li>
+<li></li>
+</ul>
+<h1 id="todo" tabindex="-1">TODO /</h1>
+<ul>
+<li>catchup on the sessions</li>
+<li>2 min video explaining the product and the interactions</li>
+<li></li>
+</ul>
+<hr>
+<h1 id="summary" tabindex="-1">Summary</h1>
+<p><strong>In a nutshell:</strong> Interaction design shapes the conversation between a person and a system. Ask better questions, turn the answers into an insight, frame it, then design what people <em>do</em>, <em>feel</em> and <em>know</em>.</p>
+<h2 id="from-brief-to-question" tabindex="-1">From brief to question</h2>
+<ol>
+<li><strong>Ask:</strong> anchor people to a specific <em>time, action and person</em>. &quot;I can't connect with people&quot; is too vague to design for.</li>
+<li><strong>Synthesise:</strong> cluster responses (affinity mapping), then move from <strong>observation → pattern → interpretation → insight</strong>.</li>
+<li><strong>Frame:</strong> <em>How might we</em> (action) <em>for</em> (people) <em>in</em> (context) <em>that</em> (goal). Action and goal are musts.</li>
+</ol>
+<p><strong>Testing an insight</strong></p>
+<ul>
+<li>At least 3 people and 2 clusters support it; otherwise it's a hunch.</li>
+<li>It would surprise a team member.</li>
+<li>It's specific to this group.</li>
+<li>It names a tension.</li>
+<li>It contains no solution: &quot;so what&quot;, not &quot;so build this&quot;.</li>
+</ul>
+<h2 id="frameworks" tabindex="-1">Frameworks</h2>
+<p><strong>Bill Verplank: Do, Feel, Know</strong></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How do you <strong>do</strong>?</td>
+<td>Button (binary) ↔ handle (continuous control)</td>
+</tr>
+<tr>
+<td>How do you <strong>feel</strong>?</td>
+<td>Cold (open, needs interpretation) ↔ hot (direct, explicit)</td>
+</tr>
+<tr>
+<td>How do you <strong>know</strong>?</td>
+<td>Map (explore your own way) ↔ path (follow the steps)</td>
+</tr>
+</tbody>
+</table>
+<p>His process framework takes a defined problem through: idea / error → metaphor / scenario → model / task → display / control. For metaphors, verbs work better than nouns.</p>
+<p><strong>Core interaction loop:</strong> trigger → action → feedback → reward → progress. Friction in it can be <strong>cognitive</strong> (unclear), <strong>operational</strong> (slow, hidden, buggy) or <strong>emotional</strong> (no reward or visible progress).</p>
+<p><strong>Don Norman's principles:</strong> discoverability, feedback, mental model, affordance, signifier, mapping.</p>
+<p><strong>Laban, for movement and animation:</strong> weight (light ↔ strong), space (direct ↔ indirect), time (sudden ↔ sustained).</p>
+<h2 id="making" tabindex="-1">Making</h2>
+<ul>
+<li><strong>Prototype:</strong> least time and resources, guided by a <em>compass</em> (the question to answer) and a <em>timebox</em>.</li>
+<li><strong>Model vs prototype:</strong> a model describes the setup; a prototype can be used.</li>
+<li><strong>Storyboards</strong> show someone interacting with it; <strong>flows</strong> detail complex interactions and their states.</li>
+</ul>
+<h2 id="history-worth-remembering" tabindex="-1">History worth remembering</h2>
+<p>Engelbart's mother of all demos, Sutherland's Sketchpad, Alan Kay and Xerox PARC, ubiquitous computing. The thread: computation that augments people, and metaphors that make it understandable.</p>
+<h2 id="reflections" tabindex="-1">Reflections</h2>
+<ul>
+<li>Be shameless about asking every detail of an interaction, and get feedback early.</li>
+<li>Collaboration was the hard part: miscommunication, discipline and openness. Splitting tasks linearly would have worked better than both of us doing everything at once.</li>
+<li><strong>Feedback I got:</strong> don't compete, stop saying &quot;it's fine&quot;, don't push so hard that collaboration suffers, and be less hard on myself.</li>
+</ul>
+<h2 id="loose-ends" tabindex="-1">Loose ends</h2>
+<ul>
+<li>Norman's seventh principle is missing: <em>constraints</em>.</li>
+<li>Laban's effort also has a fourth factor, <em>flow</em>, and the spelling is <em>Laban</em>.</li>
+<li>&quot;Handle&quot; is described as &quot;discrete&quot; on Day 02, but it's the <em>continuous</em> one (as on Day 01).</li>
+<li>The blank hot/cold reference is likely Marshall McLuhan's hot and cool media.</li>
+<li>Bodystorming and storyboarding notes are unfinished.</li>
+<li>To do: catch up on sessions, make the 2-minute product video.</li>
+</ul>
+
+      
+      
+      
+      
+    
+
+    
+    
+<div class="floating-actions floating-bottom-right">
+    <button type="button" class="page-panel-toggle page-panel-fab" aria-controls="page-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+        <i data-lucide="panel-right"></i>
+    </button>
+    
+</div>
+
+
+        <script>
+      if (window.location.hash) {
+        document.getElementById(window.location.hash.slice(1)).classList.add('referred');
+      }
+      window.addEventListener('hashchange', (evt) => {
+        const oldParts = evt.oldURL.split("#");
+        if (oldParts[1]) {
+          document.getElementById(oldParts[1]).classList.remove('referred');
+        }
+        const newParts = evt.newURL.split("#");
+        if (newParts[1]) {
+          document.getElementById(newParts[1]).classList.add('referred');
+        }
+      }, false);
+      const url_parts = window.location.href.split("#")
+      const url = url_parts[0];
+      const referrence = url_parts[1];
+      document.querySelectorAll(".cm-s-obsidian > *[id]").forEach(function (el) {
+        el.ondblclick = function(evt) {
+          const ref_url = url + '#' + evt.target.id
+          navigator.clipboard.writeText(ref_url);
+      }
+      });
+
+      
+    </script>
+    
+
+
+    
+    
+    
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer>
+  document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons({
+      attrs: { class: ['svg-icon'] }
+    });
+  });
+</script>
+
+    
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".obsidian-bases-views").forEach(function(container) {
+    var toggle = container.querySelector(".obsidian-bases-active-view");
+    var dropdown = container.querySelector(".obsidian-bases-dropdown");
+    var items = container.querySelectorAll(".obsidian-bases-dropdown-item");
+    var panels = container.querySelectorAll(".obsidian-bases-view-panel");
+    var nameEl = container.querySelector(".obsidian-bases-active-view-name");
+    var countEl = container.querySelector(".obsidian-bases-count-value");
+
+    if (!toggle || !dropdown) return;
+
+    // Toggle dropdown on click
+    toggle.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var open = dropdown.style.display !== "none";
+      dropdown.style.display = open ? "none" : "block";
+      toggle.setAttribute("aria-expanded", !open);
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener("click", function() {
+      dropdown.style.display = "none";
+      toggle.setAttribute("aria-expanded", "false");
+    });
+
+    // Switch view on item click
+    items.forEach(function(item) {
+      item.addEventListener("click", function(e) {
+        e.stopPropagation();
+        var idx = this.getAttribute("data-view-index");
+
+        // Update active states
+        items.forEach(function(el) { el.classList.remove("active"); });
+        this.classList.add("active");
+
+        // Switch panels
+        panels.forEach(function(p) { p.style.display = "none"; });
+        var target = container.querySelector('.obsidian-bases-view-panel[data-view-index="' + idx + '"]');
+        if (target) target.style.display = "block";
+
+        // Update toolbar button text and icon
+        var icon = this.querySelector(".obsidian-bases-view-icon");
+        var activeIcon = toggle.querySelector(".obsidian-bases-view-icon");
+        if (icon && activeIcon) activeIcon.replaceWith(icon.cloneNode(true));
+        if (nameEl) nameEl.textContent = this.textContent.trim();
+
+        // Update result count
+        if (countEl && target) {
+          var rows = target.querySelectorAll("tbody tr:not(.obsidian-base-group-row), .obsidian-base-card, .obsidian-base-list li");
+          countEl.textContent = rows.length;
+        }
+
+        // Close dropdown
+        dropdown.style.display = "none";
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  });
+
+  // Format date cells. The timestamps plugin formats .human-date spans with
+  // the garden's configured format when it's enabled; any left empty here
+  // get a locale format so date columns never render blank.
+  document.querySelectorAll(".obsidian-bases-views .human-date").forEach(function(el) {
+    if (el.textContent.trim() !== "") return;
+    var value = (el.getAttribute("data-date") || "").trim();
+    var dateOnly = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    // Date-only values are calendar days, not instants: build them in
+    // local time so the viewer's timezone can't shift the day
+    var date = dateOnly
+      ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+      : new Date(value);
+    if (isNaN(date.getTime())) {
+      el.textContent = value;
+      return;
+    }
+    var options = { year: "numeric", month: "short", day: "numeric" };
+    if (!dateOnly) {
+      options.hour = "numeric";
+      options.minute = "2-digit";
+    }
+    el.textContent = date.toLocaleString(undefined, options);
+  });
+
+  // Fill in dynamic date placeholders (today/now)
+  document.querySelectorAll(".bases-dynamic-date").forEach(function(el) {
+    var type = el.getAttribute("data-type");
+    var now = new Date();
+    if (type === "today") {
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      el.textContent = y + "-" + m + "-" + d;
+    } else if (type === "now") {
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      var h = String(now.getHours()).padStart(2, "0");
+      var min = String(now.getMinutes()).padStart(2, "0");
+      el.textContent = y + "-" + m + "-" + d + " " + h + ":" + min;
+    }
+  });
+});
+</script>
+
+    <style>
+  .excalidraw-svg .excalidraw-embedded-note-content {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    /* Same theming as the link preview tooltip, so the note content is
+       styled coherently with the rest of the site */
+    background: var(--background-primary);
+    color: var(--text-normal);
+    padding: 0.5em 1em;
+    font-size: 0.8em;
+    border: 1px solid var(--background-modifier-border, #e3e3e3);
+    border-radius: 4px;
+    box-sizing: border-box;
+    unicode-bidi: plaintext;
+  }
+</style>
+<script>
+  // Embedded notes inside Excalidraw drawings are published as same-origin
+  // iframes of the note's page. Like the link preview tooltip, extract just
+  // the note content from the loaded page and show that instead of the
+  // full framed page with all its UI.
+  window.addEventListener("load", function () {
+    document
+      .querySelectorAll("iframe.excalidraw-embedded-note")
+      .forEach(function (frame) {
+        function showNoteContent() {
+          var doc;
+          try {
+            doc = frame.contentDocument;
+          } catch (e) {
+            return;
+          }
+          if (!doc) return;
+
+          var content = doc.querySelector(".content");
+          if (!content) return;
+
+          var noteDiv = document.createElement("div");
+          noteDiv.className = "excalidraw-embedded-note-content";
+          noteDiv.innerHTML = content.innerHTML;
+          frame.parentNode.replaceChild(noteDiv, frame);
+        }
+
+        if (
+          frame.contentDocument &&
+          frame.contentDocument.readyState === "complete" &&
+          frame.contentDocument.querySelector(".content")
+        ) {
+          showNoteContent();
+        } else {
+          frame.addEventListener("load", showNoteContent);
+        }
+      });
+  });
+</script>
+
+  
+
+</html>

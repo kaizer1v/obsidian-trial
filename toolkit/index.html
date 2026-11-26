@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: only dark">
+  <head>
+    <title>toolkit</title>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<script type="importmap">
+{
+  "imports": {
+    "d3-force": "https://cdn.jsdelivr.net/npm/d3-force@3.0.0/+esm",
+    "d3-selection": "https://cdn.jsdelivr.net/npm/d3-selection@3.0.0/+esm",
+    "d3-zoom": "https://cdn.jsdelivr.net/npm/d3-zoom@3.0.0/+esm",
+    "d3-drag": "https://cdn.jsdelivr.net/npm/d3-drag@3.0.0/+esm"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+
+<script async type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true });
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js" integrity="sha512-hpZ5pDCF2bRCweL5WoA0/N1elet1KYL5mx3LP555Eg/0ZguaHawxNvEjF6O3rufAChs16HVNhEc6blF/rZoowQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-sv0slik/5O0JIPdLBCR2A3XDg/1U3WuDEheZfI/DI5n8Yqc3h5kjrnr46FGBNiUAJF7rE4LHKwQ/SoSLRKAxEA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script>
+    // Create callout icons
+    window.addEventListener("load", () => {
+        document.querySelectorAll(".callout").forEach((elem) => {
+            const icon = getComputedStyle(elem).getPropertyValue('--callout-icon');
+            const iconName = icon && icon.trim().replace(/^lucide-/, "");
+
+            if (iconName) {
+                const calloutTitle = elem.querySelector(".callout-title");
+
+                if (calloutTitle) {
+                    const calloutIconContainer = document.createElement("div");
+                    const calloutIcon = document.createElement("i");
+
+                    calloutIconContainer.appendChild(calloutIcon);
+                    calloutIcon.setAttribute("data-lucide", iconName);
+                    calloutIconContainer.setAttribute("class", "callout-icon");
+                    calloutTitle.insertBefore(calloutIconContainer, calloutTitle.firstChild);
+                }
+            }
+        });
+
+        lucide.createIcons();
+
+        // Collapse callouts
+        Array.from(document.querySelectorAll(".callout.is-collapsible")).forEach((elem) => {
+            elem.querySelector('.callout-title').addEventListener("click", (event) => {
+                if (elem.classList.contains("is-collapsed")) {
+                    elem.classList.remove("is-collapsed");
+                } else {
+                    elem.classList.add("is-collapsed");
+                }
+            });
+        });
+    });
+</script>
+
+
+<script defer src="https://fastly.jsdelivr.net/npm/@alpinejs/persist@3.11.1/dist/cdn.min.js"></script>
+<script defer src="https://fastly.jsdelivr.net/npm/alpinejs@3.11.1/dist/cdn.min.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism-okaidia.min.css" integrity="sha512-mIs9kKbaw6JZFfSuo+MovjU+Ntggfoj8RwAmJbVXQ5mkAX5LlgETQEweFPI18humSPHymTb5iikEOKWF7I8ncQ==" crossorigin="anonymous" referrerpolicy="no-referrer" async>
+<script src="https://fastly.jsdelivr.net/npm/whatwg-fetch@3.6.2/dist/fetch.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" async></script>
+    <link href="/styles/obsidian-base.css" rel="stylesheet">
+    <link href="/styles/_theme.d92311c2.css" rel="stylesheet">
+
+<link href="/styles/digital-garden-base.css" rel="stylesheet">
+
+<link href="/styles/custom-style.css" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+
+
+
+
+<style></style>
+
+    
+    
+    
+    
+  </head>
+  <body class="theme-dark markdown-preview-view markdown-rendered markdown-preview-section no-filetree has-navbar ">
+    
+
+    
+    
+    
+  
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" style="text-decoration: none;">
+                
+                    <h1 style="margin: 15px !important;">Digital Garden</h1>
+                
+            </a>
+        </div>
+        <div class="navbar-actions">
+            
+
+            
+<button type="button" class="page-panel-toggle" aria-controls="page-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+    <i data-lucide="panel-right"></i>
+</button>
+
+        </div>
+    </nav>
+    
+
+
+
+    <main class="content cm-s-obsidian print ">
+      <header>
+        
+        <div class="header-meta">
+          
+        </div>
+      
+      
+      
+      
+      </header>
+      
+      
+      
+      
+      <h1 id="the-toolkit" tabindex="-1">🧰 The Toolkit</h1>
+<p>A toolbox and its manual. Built from weeks 1–8 at CIID, to open when I'm stuck on a real project.</p>
+<p><strong>How to use it</strong></p>
+<ol>
+<li>Find your situation in <a href="#which-tool-do-i-grab" class="internal-link">Which tool do I grab?</a></li>
+<li>Go to that card (search its code, e.g. <code>L2</code>).</li>
+<li>For bigger jobs, use a ready-made <a href="#combos" class="internal-link">combo</a>.</li>
+</ol>
+<p><strong>Each card says:</strong> 🎯 when to reach for it · 🔧 how to use it · 📍 where we used it · ⚠️ watch out</p>
+<p><strong>How worn is the tool?</strong></p>
+<ul>
+<li>🟢 used on a project</li>
+<li>🟡 tried or applied in class, in an exercise or to a small case</li>
+<li>⚪️ introduced, but my notes don't record using it yet</li>
+<li>✏️ added by Claude: not from my notes</li>
+</ul>
+<blockquote>
+<p>&quot;Where we used it&quot; comes from my notes. Most &quot;when to reach for it&quot; lines and all the combos are Claude's ✏️ suggestions built on them, so change them as I learn more.</p>
+</blockquote>
+<hr>
+<h1 id="which-tool-do-i-grab" tabindex="-1">Which tool do I grab?</h1>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>I'm in this situation</th>
+<th>Grab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New team, nobody knows each other</td>
+<td><code>T1</code> icebreaker → <code>T3</code> team contract</td>
+</tr>
+<tr>
+<td>Team is tense or going in circles</td>
+<td><code>T4</code> stages → <code>I5</code> four players → <code>S1</code> feedback</td>
+</tr>
+<tr>
+<td>Both of us are doing everything at once</td>
+<td><code>T5</code> split the work</td>
+</tr>
+<tr>
+<td>The brief is vague, or I don't care about it yet</td>
+<td><code>F2</code> rewrite the brief → <code>L2</code> specific questions</td>
+</tr>
+<tr>
+<td>I know nothing about this domain</td>
+<td><code>L6</code> desk research → <code>L7</code> interview map</td>
+</tr>
+<tr>
+<td>People say one thing, but what do they do?</td>
+<td><code>L1</code> spot observation → <code>L2</code> specific questions</td>
+</tr>
+<tr>
+<td>I'm interviewing someone tomorrow</td>
+<td><code>L3</code> prompt guide → <code>L4</code> shot list</td>
+</tr>
+<tr>
+<td>I have hours of recordings</td>
+<td><code>L5</code> tagged transcript</td>
+</tr>
+<tr>
+<td>I have lots of notes and no point</td>
+<td><code>M1</code> affinity map → <code>M2</code> insight ladder → <code>M3</code> insight test</td>
+</tr>
+<tr>
+<td>The data says X, but I don't trust it</td>
+<td><code>M4</code> 5 whys</td>
+</tr>
+<tr>
+<td>It's a big tangled problem</td>
+<td><code>M6</code> system map</td>
+</tr>
+<tr>
+<td>I'm jumping to a solution</td>
+<td><code>F1</code> how might we</td>
+</tr>
+<tr>
+<td>I have no ideas, or only obvious ones</td>
+<td><code>I1</code> crazy eights → <code>I3</code> combination grid → <code>I6</code> ask nature</td>
+</tr>
+<tr>
+<td>Too many ideas</td>
+<td><code>D1</code> dot vote → <code>D2</code> 2×2</td>
+</tr>
+<tr>
+<td>An interaction feels off and I can't say why</td>
+<td><code>X1</code> do-feel-know → <code>X3</code> loop and frictions</td>
+</tr>
+<tr>
+<td>I keep discussing and not making</td>
+<td><code>P1</code> compass + timebox</td>
+</tr>
+<tr>
+<td>Is this technically possible?</td>
+<td><code>P4</code> spike</td>
+</tr>
+<tr>
+<td>It's too hard to build</td>
+<td><code>P3</code> simplify to build</td>
+</tr>
+<tr>
+<td>I have to give difficult feedback</td>
+<td><code>S1</code> context-observation-impact-next</td>
+</tr>
+<tr>
+<td>I have to present</td>
+<td><code>S3</code> story chapters → <code>S4</code> process trail</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h1 id="tray-t-team" tabindex="-1">Tray T: Team</h1>
+<h3 id="t1-icebreaker-chat" tabindex="-1">T1. Icebreaker chat 🟡</h3>
+<ul>
+<li>🎯 People meet for the first time, or a new person joins.</li>
+<li>🔧 One-to-one, 3–4 mins each: where are you from? how did you get here? hobbies? <strong>what do we have in common?</strong></li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>: talking to Guglielmo, we found visualisation, visual programming and Python in common.</li>
+</ul>
+<h3 id="t2-culture-scale" tabindex="-1">T2. Culture scale 🟡</h3>
+<ul>
+<li>🎯 Working styles differ, and nobody has said so.</li>
+<li>🔧 Ask a set of questions (we had 20). Everyone places themselves on a scale. Talk about the gaps.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>: showed who prefers working in silos and who prefers teams. Ref: Erin Meyer, <em>The Culture Map</em>.</li>
+</ul>
+<h3 id="t3-team-contract" tabindex="-1">T3. Team contract 🟢</h3>
+<ul>
+<li>🎯 Before any project work. Reopen it when ideating, voting and giving feedback.</li>
+<li>🔧 Copy and fill:<pre><code>Success looks like (3 measures we can check):
+What each of us wants out of this:
+Constraints:
+Likely friction:
+Who does what (strengths / what I want to learn):
+When we work, check in and give feedback:
+</code></pre>
+</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>, &quot;transcend a human life&quot; project: ≥100 years, time must visibly move, Momo must be able to experience it.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-05-06-programming/">Weeks 5–6</a>: each of us said our takeaway (do something simple / extrapolate simplicity / let people experience it), with one constraint: no physical computing.</li>
+<li>⚠️ In <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">week 4</a>, sharing personal contracts came up during feedback. Better to do it on day one.</li>
+</ul>
+<h3 id="t4-forming-storming-norming-performing" tabindex="-1">T4. Forming → storming → norming → performing ⚪️</h3>
+<ul>
+<li>🎯 The team feels off, and I want to know if that's normal.</li>
+<li>🔧 Name the stage together. <em>Forming:</em> get in sync on hopes, fears, roles. <em>Storming:</em> conflict. <em>Norming:</em> trust, knowing each other's needs. <em>Performing:</em> in rhythm.</li>
+<li>📍 Introduced in <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">week 1</a> (Bruce Tuckman). Looking back, the <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">week 4</a> friction looks like storming ✏️.</li>
+</ul>
+<h3 id="t5-split-the-work" tabindex="-1">T5. Split the work 🟢</h3>
+<ul>
+<li>🎯 A small team with a short deadline.</li>
+<li>🔧 List tasks in order, give each one an owner, agree on the handover points.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>, wallet project: tasks were clearly divided and we didn't feel short of time.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">Week 4</a>: we both did all tasks simultaneously, and it was exhausting. Splitting linearly would have worked better.</li>
+</ul>
+<h3 id="t6-micro-excursion" tabindex="-1">T6. Micro-excursion 🟡</h3>
+<ul>
+<li>🎯 People in the team have skills that others don't know about.</li>
+<li>🔧 One person gives a short tour of something they know well.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-05-06-programming/">Weeks 5–6</a>: Dennis on Umfeld. We also did this at SAP.</li>
+</ul>
+<hr>
+<h1 id="tray-l-look-and-amp-listen" tabindex="-1">Tray L: Look &amp; listen</h1>
+<h3 id="l1-spot-observation" tabindex="-1">L1. Spot observation 🟡</h3>
+<ul>
+<li>🎯 Before designing. People don't observe themselves, they just do.</li>
+<li>🔧 Pick a spot, stay, document. Look for <strong>routines, friction, workarounds, interactions, space</strong>. Note one thing that stood out, small details, sounds and senses. Photo and video count as data.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-03-video-ethnography/">Week 3</a>: observation exercise. <a class="internal-link is-unresolved" href="/404" target="">Week 8</a>: the same eye on plants (what do we see? what do we <em>not</em> see? what do we think is happening?).</li>
+<li>💡 Best question: <em>what workarounds are people using, and what do they reveal?</em></li>
+<li>⚠️ Don't think about solutions while observing.</li>
+</ul>
+<h3 id="l2-specific-questions" tabindex="-1">L2. Specific questions 🟢</h3>
+<ul>
+<li>
+<p>🎯 Answers are too general to design from.</p>
+</li>
+<li>
+<p>🔧 Anchor to a <strong>time, action and person</strong>. Ask what they <em>did</em>, not what they <em>would</em> do.</p>
+<table>
+<thead>
+<tr>
+<th>Vague</th>
+<th>Specific</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How do you feel about being remote?</td>
+<td>What does a typical conversation with staff look like?</td>
+</tr>
+<tr>
+<td>Why can't you connect?</td>
+<td>Have you tried a casual chat with another student? How did it go?</td>
+</tr>
+<tr>
+<td>How much would you use?</td>
+<td>How much did you use yesterday? ✏️</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>📍 <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">Week 4</a>: &quot;unable to connect at a personal level&quot; was too broad. Jose: break it into smaller components. One artefact can solve one specific aspect.</p>
+</li>
+<li>
+<p>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>: our feedback to &quot;The weight of us&quot; team, whose question carried an assumption.</p>
+</li>
+</ul>
+<h3 id="l3-prompt-guide" tabindex="-1">L3. Prompt guide 🟢</h3>
+<ul>
+<li>🎯 Any planned interview.</li>
+<li>🔧 3–5 prompts, each with an <strong>objective</strong> next to it. Two ready orders:
+<ul>
+<li><em>Person and place:</em> who are you → what do you enjoy, and why → show me around → a memorable piece or moment.</li>
+<li><em>Object:</em> what do you carry now → habits and activities → what you wish you could carry → your ideal.</li>
+</ul>
+</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-03-video-ethnography/">Week 3</a>: Riddhi, designer and hobby potter, 4 prompts, 20–30 mins. <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>: the perfect wallet (the second order).</li>
+<li>⚠️ Impromptu questions were hard to categorise later. Go in pairs: one moderates, one takes notes.</li>
+</ul>
+<h3 id="l4-shot-list" tabindex="-1">L4. Shot list 🟢</h3>
+<ul>
+<li>🎯 Filming or photographing research.</li>
+<li>🔧 Tick off: person talking · hands with material · portrait in context · wide shot of the space · close-up · people interacting · artefacts/shelves · sounds.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-03-video-ethnography/">Week 3</a>: pottery studio. The portrait shot was left unticked, and the video became more about the space than the person.</li>
+<li>⚠️ I kept audio running but broke the video, so editing was a pain. Check focus, ISO, light, tripod, orientation, background noise. Film quirks and personality.</li>
+</ul>
+<h3 id="l5-tagged-transcript" tabindex="-1">L5. Tagged transcript 🟢</h3>
+<ul>
+<li>🎯 Turning a long recording into a story or findings.</li>
+<li>🔧 Write down key lines per question → ⭐️ the strong ones → add <code>&lt;video: shot to show&gt;</code> → write &quot;my take&quot; separately → cut → arrange into chapters.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-03-video-ethnography/">Week 3</a>: four audio recordings became a six-chapter video. Process-heavy parts were marked as maybe not needed.</li>
+</ul>
+<h3 id="l6-desk-research" tabindex="-1">L6. Desk research 🟢</h3>
+<ul>
+<li>🎯 New domain, or before meeting an expert.</li>
+<li>🔧 Understand the domain → list assumptions and hypotheses → gather sources → write questions → narrow down → work with a researcher.</li>
+<li>📍 <a class="internal-link is-unresolved" href="/404" target="">Week 7</a>: Bergamo's circular economy. Group searching filled gaps and produced questions. Also met Beautiful Soup and pandas for data work.</li>
+</ul>
+<h3 id="l7-interview-map" tabindex="-1">L7. Interview map 🟢</h3>
+<ul>
+<li>🎯 One rich stakeholder interview, a whole team to inform.</li>
+<li>🔧 Everyone takes notes → put them on one shared map → pull out questions and gaps.</li>
+<li>📍 <a class="internal-link is-unresolved" href="/404" target="">Week 7</a>: the Anja and municipality interview. Includes a good closing prompt, the <strong>magic wand</strong>: <em>what would CIID focus on?</em></li>
+</ul>
+<h3 id="l8-data-object" tabindex="-1">L8. Data object 🟡</h3>
+<ul>
+<li>🎯 Warming up a team, or when &quot;data&quot; feels abstract.</li>
+<li>🔧 Pick one ordinary object. Ask who, what, when, why. Circle the questions worth chasing.</li>
+<li>📍 <a class="internal-link is-unresolved" href="/404" target="">Week 7</a>: a local Bergamo cheese. <em>How was it made? How old? Why circular?</em> &quot;Data begins with our curiosity.&quot;</li>
+</ul>
+<hr>
+<h1 id="tray-m-make-sense" tabindex="-1">Tray M: Make sense</h1>
+<h3 id="m1-affinity-map" tabindex="-1">M1. Affinity map 🟡</h3>
+<ul>
+<li>🎯 Many responses, no pattern yet.</li>
+<li>🔧 One note per point → group what feels similar → name each group → look for outliers too.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">Week 4</a>: clustering responses about being remote.</li>
+</ul>
+<h3 id="m2-insight-ladder" tabindex="-1">M2. Insight ladder 🟡</h3>
+<ul>
+<li>🎯 I have clusters and need a &quot;so what&quot;.</li>
+<li>🔧 Climb it, with the illustrative example (not real findings) from <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">week 4</a>:
+<ol>
+<li><strong>Observation:</strong> a remote student learns of decisions when someone says &quot;as we discussed&quot;.</li>
+<li><strong>Pattern:</strong> four of seven learn about changes only after the fact.</li>
+<li><strong>Interpretation:</strong> they don't know what they don't know, so they can't ask.</li>
+<li><strong>Insight:</strong> pattern + why + a tension, opening a design question.<br>
+✏️ <em>e.g. Remote students depend on asking to stay included, but the gaps that matter most are the ones they can't see to ask about.</em></li>
+</ol>
+</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">Week 4</a>: the remote student brief.</li>
+</ul>
+<h3 id="m3-insight-test" tabindex="-1">M3. Insight test ⚪️</h3>
+<ul>
+<li>🎯 Before building anything on an insight.</li>
+<li>🔧 Check:
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" id="cbx_0" disabled="true"><label for="cbx_0"> 3+ people and 2+ clusters (else it's a hunch)</label></li>
+<li class="task-list-item"><input type="checkbox" id="cbx_1" disabled="true"><label for="cbx_1"> Surprises a teammate</label></li>
+<li class="task-list-item"><input type="checkbox" id="cbx_2" disabled="true"><label for="cbx_2"> Breaks if I swap in another group</label></li>
+<li class="task-list-item"><input type="checkbox" id="cbx_3" disabled="true"><label for="cbx_3"> Names a tension</label></li>
+<li class="task-list-item"><input type="checkbox" id="cbx_4" disabled="true"><label for="cbx_4"> Contains no solution (&quot;so what&quot;, not &quot;so build this&quot;)</label></li>
+</ul>
+</li>
+<li>📍 Written up in <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">week 4</a>.</li>
+</ul>
+<h3 id="m4-5-whys" tabindex="-1">M4. 5 Whys ⚪️</h3>
+<ul>
+<li>🎯 Data or a request points at a symptom.</li>
+<li>🔧 Ask why, then why to the answer, about five times. Stop where you can act.</li>
+<li>📍 Introduced in <a class="internal-link is-unresolved" href="/404" target="">week 7</a>, with the reminder that correlation isn't causation.</li>
+</ul>
+<h3 id="m5-meaning-behind-the-action" tabindex="-1">M5. Meaning behind the action ⚪️</h3>
+<ul>
+<li>🎯 A behaviour looks odd or irrational.</li>
+<li>🔧 Two columns: <em>what they did</em> / <em>what it means to them</em>.</li>
+<li>📍 My reading in <a class="internal-link" target="" data-note-icon="" href="/week-03-video-ethnography/">week 3</a>: Geertz's Balinese cockfight, which reminded me of the men jumping at Masai Mara.</li>
+</ul>
+<h3 id="m6-system-map" tabindex="-1">M6. System map 🟡</h3>
+<ul>
+<li>🎯 Many actors, where fixing one thing shifts another.</li>
+<li>🔧 Nodes first → arrows as <strong>verbs</strong> → for each: who benefits? what is given and taken? → what goes in and out? → patterns → behaviour → <strong>leverage points</strong>, where a nudge shifts the whole.</li>
+<li>📍 <a class="internal-link is-unresolved" href="/404" target="">Week 8</a>: connections between elements of nature. Then the question for our project: what does nature do when we discard a diaper?</li>
+</ul>
+<hr>
+<h1 id="tray-f-frame" tabindex="-1">Tray F: Frame</h1>
+<h3 id="f1-how-might-we" tabindex="-1">F1. How might we 🟡</h3>
+<ul>
+<li>🎯 After an insight, before ideas.</li>
+<li>🔧 <code>How might we (action) for (people) in (context) that (goal)</code>. <strong>Action and goal are musts.</strong> Open up the noun: ❌ a new coffee <em>cup</em> → ✅ a new coffee <em>experience</em>.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>: the coffee example. <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">Week 4</a>: the template.</li>
+</ul>
+<h3 id="f2-rewrite-the-brief" tabindex="-1">F2. Rewrite the brief 🟡</h3>
+<ul>
+<li>🎯 The brief is dull, too wide, or everyone will make the same thing.</li>
+<li>🔧 What does it ask? What does it assume? What's its attitude? Rewrite it as something that matters to you, then check you still honour the constraints.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-05-06-programming/">Weeks 5–6</a>: the SMALL brief (weird, cute, absurd, specific, away from laptop and keyboard). We added our own constraint.</li>
+</ul>
+<h3 id="f3-ask-nature" tabindex="-1">F3. Ask nature ⚪️</h3>
+<ul>
+<li>🎯 The obvious solutions are exhausted, or materials and resources matter.</li>
+<li>🔧 <code>What does nature [function] in [context]?</code> → biological function → abstract it → design opportunity. Look at three levels: form, process, system. Translate, don't copy.</li>
+<li>📍 <a class="internal-link is-unresolved" href="/404" target="">Week 8</a>: how camels regulate temperature, ceramics from how seashells form, Velcro. In <a class="internal-link" target="" data-note-icon="" href="/week-02-intro-labs/">week 2</a> a weaver bird's nest had already inspired our bird feeder 🟢.</li>
+</ul>
+<hr>
+<h1 id="tray-i-ideas" tabindex="-1">Tray I: Ideas</h1>
+<p><strong>House rules:</strong> be visual · go for quantity · stay on topic · keep the contract visible.</p>
+<h3 id="i1-crazy-eights" tabindex="-1">I1. Crazy eights ⚪️</h3>
+<ul>
+<li>🎯 Need breadth fast, or to stop overthinking.</li>
+<li>🔧 8 ideas in 8 minutes, drawn, alone. Then share.</li>
+<li>📍 Taught in <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">week 1</a>. My drawing is a growth area, so it's good practice.</li>
+</ul>
+<h3 id="i2-round-robin-improv" tabindex="-1">I2. Round robin / improv ⚪️</h3>
+<ul>
+<li>🎯 Loud voices dominate, or people cling to their own ideas.</li>
+<li>🔧 <em>Round robin:</em> idea → pass → next person adds → pass again. <em>Improv:</em> build ideas through discussion.</li>
+<li>📍 Taught in <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">week 1</a>. We struggled to let go of personal ideas there, which is what round robin helps with ✏️.</li>
+</ul>
+<h3 id="i3-combination-grid" tabindex="-1">I3. Combination grid 🟢</h3>
+<ul>
+<li>
+<p>🎯 The space is too open.</p>
+</li>
+<li>
+<p>🔧 Pick two dimensions, list options on each, cross them:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>obstacle course</th>
+<th>quiz</th>
+<th>puzzle</th>
+<th>improv</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>face</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>hands</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>voice</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>body</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>📍 <a class="internal-link" target="" data-note-icon="" href="/week-05-06-programming/">Weeks 5–6</a>: interaction × game. Ideas included driving a car with your face, voice pitch games and dodgeball.</p>
+</li>
+</ul>
+<h3 id="i4-act-it-out-bodystorming" tabindex="-1">I4. Act it out (bodystorming) 🟡</h3>
+<ul>
+<li>🎯 Physical or spatial interactions, or when talking stalls.</li>
+<li>🔧 Ask &quot;what all can I do with my body?&quot; Perform the interaction with whatever is around. Note what you didn't foresee.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">Week 4</a>: bodystorming in the Atrium. <a class="internal-link" target="" data-note-icon="" href="/week-05-06-programming/">Weeks 5–6</a>: acting out revealed unplanned points.</li>
+</ul>
+<h3 id="i5-four-players" tabindex="-1">I5. Four players 🟡</h3>
+<ul>
+<li>🎯 The group is stuck.</li>
+<li>🔧 Who is being the <strong>mover, follower, opposer, bystander</strong>? Spot the missing one and play it.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>: used as a lens in reflection (Siddhant &quot;mover&quot; + &quot;opposer&quot;, Govind &quot;more mover&quot;). We agreed to use it more consciously. (David Kantor)</li>
+</ul>
+<h3 id="i6-ask-nature" tabindex="-1">I6. Ask nature</h3>
+<ul>
+<li>See <code>F3</code>. It works for framing and for ideas.</li>
+</ul>
+<hr>
+<h1 id="tray-d-decide" tabindex="-1">Tray D: Decide</h1>
+<h3 id="d1-dot-vote" tabindex="-1">D1. Dot vote 🟢</h3>
+<ul>
+<li>🎯 Too many ideas, no appetite for debate.</li>
+<li>🔧 Choose a lens → vote silently → talk about the top few. Lenses: most effective, most fun to prototype, most human-centred, most time/cost effective. <strong>Best lens: the success measures in <code>T3</code>.</strong></li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>: &quot;transcend a human life&quot; project.</li>
+<li>⚠️ Let go of your own idea once it's out. Ours showed in the narration.</li>
+</ul>
+<h3 id="d2-2-2-matrix" tabindex="-1">D2. 2×2 matrix 🟢</h3>
+<ul>
+<li>🎯 A close vote, or a decision to justify to others.</li>
+<li>🔧 Two axes that matter <em>here</em> (impact × effort is the default). Place, then discuss.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>: listed with dot voting for the same project (axes not recorded).</li>
+</ul>
+<hr>
+<h1 id="tray-x-interaction" tabindex="-1">Tray X: Interaction</h1>
+<h3 id="x1-do-feel-know" tabindex="-1">X1. Do, feel, know 🟡</h3>
+<ul>
+<li>
+<p>🎯 Starting or critiquing any interaction.</p>
+</li>
+<li>
+<p>🔧 Choose a side for each, and say why:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>One end</th>
+<th>Other end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How do you <strong>do</strong>?</td>
+<td>Button: binary</td>
+<td>Handle: continuous control</td>
+</tr>
+<tr>
+<td>How do you <strong>feel</strong>?</td>
+<td>Cool: open, invites interpretation</td>
+<td>Hot: direct, explicit</td>
+</tr>
+<tr>
+<td>How do you <strong>know</strong>?</td>
+<td>Map: chart your own route</td>
+<td>Path: follow the steps</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>💡 Cool to attract, hot to inform. Paths for repetitive workflows, maps for exploring.</p>
+</li>
+<li>
+<p>📍 <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">Week 4</a> (Bill Verplank).</p>
+</li>
+</ul>
+<h3 id="x2-verplank-s-board" tabindex="-1">X2. Verplank's board 🟢</h3>
+<ul>
+<li>
+<p>🎯 After the HMW, to turn it into a design.</p>
+</li>
+<li>
+<p>🔧 Fill the boxes:</p>
+<table>
+<thead>
+<tr>
+<th>Motivation</th>
+<th>Meaning</th>
+<th>Models</th>
+<th>Mappings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Idea</strong></td>
+<td><strong>Metaphor</strong> (prefer verbs)</td>
+<td><strong>Model</strong></td>
+<td><strong>Display</strong></td>
+</tr>
+<tr>
+<td><strong>Error</strong></td>
+<td><strong>Scenario</strong></td>
+<td><strong>Task</strong></td>
+<td><strong>Control</strong></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>📍 <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">Week 4</a>: the remote student brief, with notes in Figma. <a href="assets/w3-d2-image.png" class="internal-link">The board</a>.</p>
+</li>
+<li>
+<p>⚠️ Stay in the framework until it's filled. New directions mid-way were exhausting.</p>
+</li>
+</ul>
+<h3 id="x3-loop-and-frictions" tabindex="-1">X3. Loop and frictions ⚪️</h3>
+<ul>
+<li>🎯 People drop off, get confused or lose interest.</li>
+<li>🔧 Trace <strong>trigger → action → feedback → reward → progress</strong>. At each step, is the friction <em>cognitive</em> (unclear), <em>operational</em> (slow, hidden, buggy) or <em>emotional</em> (no reward or visible progress)?</li>
+<li>📍 Introduced in <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">week 4</a>.</li>
+</ul>
+<h3 id="x4-norman-s-checklist" tabindex="-1">X4. Norman's checklist ⚪️</h3>
+<ul>
+<li>🎯 A quick review of any screen or object.</li>
+<li>🔧 Discoverability · feedback · mental model · affordance · signifier · mapping · constraints ✏️</li>
+<li>📍 Introduced in <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">week 4</a>. Example: a digital pen you flip to erase, like a pencil.</li>
+</ul>
+<h3 id="x5-laban-s-movement-words" tabindex="-1">X5. Laban's movement words ⚪️</h3>
+<ul>
+<li>🎯 Gestures, animation, physical movement, or explaining why motion &quot;feels wrong&quot;.</li>
+<li>🔧 Describe it, then shift one: <strong>weight</strong> (light ↔ strong), <strong>space</strong> (direct ↔ indirect), <strong>time</strong> (sudden ↔ sustained), <strong>flow</strong> (free ↔ bound) ✏️</li>
+<li>📍 Introduced in <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">week 4</a>. My idea to try: naming easing curves this way.</li>
+</ul>
+<h3 id="x6-storyboard-and-flow" tabindex="-1">X6. Storyboard and flow ⚪️</h3>
+<ul>
+<li>🎯 Explaining an interaction, or handling many states.</li>
+<li>🔧 <em>Storyboard:</em> frames of a person using it. <em>Flow:</em> steps and states, including errors ✏️.</li>
+<li>📍 Introduced in <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">week 4</a>.</li>
+</ul>
+<hr>
+<h1 id="tray-p-prototype" tabindex="-1">Tray P: Prototype</h1>
+<h3 id="p1-compass-timebox" tabindex="-1">P1. Compass + timebox 🟡</h3>
+<ul>
+<li>🎯 Stuck, unfocused, near a deadline, or needing momentum.</li>
+<li>🔧 <code>We're making this to find out: ____</code> (compass) + <code>We stop at: ____</code> (timebox). Use the least time and resources. If nobody can use it, it's a model, not a prototype.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>: 8 switches with 2 states in 20 mins. <a class="internal-link" target="" data-note-icon="" href="/week-02-intro-labs/">Week 2</a>: timeboxed brainstorm for the bird feeder 🟢. <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">Week 4</a>: the compass idea.</li>
+</ul>
+<h3 id="p2-scrappy-first-version" tabindex="-1">P2. Scrappy first version 🟢</h3>
+<ul>
+<li>🎯 An idea exists only in words.</li>
+<li>🔧 Use what's already around. Whatever exists is part of the prototype. &quot;I am here to make mistakes.&quot;</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-02-intro-labs/">Week 2</a>: the first feeder of stacked plates gave us the form and showed us what would be too hard.</li>
+</ul>
+<h3 id="p3-simplify-to-build" tabindex="-1">P3. Simplify to build 🟢</h3>
+<ul>
+<li>🎯 The design exceeds our skills, machines, time or assembly.</li>
+<li>🔧 Get feedback straight after prototype one → list limits (skill, material, machine, assembly) → find the simplest form that keeps the core idea → say aloud what you're giving up.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-02-intro-labs/">Week 2</a>: an organic nest became a hexagon with fewer plates, three repeated parts, scaled to the print bed. It lost some likeness and kept the idea.</li>
+<li>💡 Building and assembly <em>are</em> design.</li>
+</ul>
+<h3 id="p4-spike" tabindex="-1">P4. Spike 🟡</h3>
+<ul>
+<li>🎯 One risky technical unknown.</li>
+<li>🔧 Timebox a tiny code test of only that unknown. Keep the answer, throw away the code ✏️.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-05-06-programming/">Weeks 5–6</a>. Parts shelf: MediaPipe and OpenCV (face, hands, body), Keystone (projection mapping), p5/Processing, OSC (device to device).</li>
+</ul>
+<h3 id="p5-small-chunks-with-or-without-ai" tabindex="-1">P5. Small chunks (with or without AI) 🟢</h3>
+<ul>
+<li>🎯 Building something in code.</li>
+<li>🔧 Bare minimum first → one isolated piece at a time. I decide the library, approach and functions; AI does the nitty-gritty.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-05-06-programming/">Weeks 5–6</a>: the gesture and dodgeball game, then enhancements (sound, graphics, 3 lives).</li>
+<li>⚠️ Ask how connected I still feel to the result.</li>
+</ul>
+<h3 id="p6-human-computer" tabindex="-1">P6. Human computer 🟡</h3>
+<ul>
+<li>🎯 Testing instructions, logic or onboarding before building.</li>
+<li>🔧 One person gives instructions, another follows them literally. Fix where it breaks.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-05-06-programming/">Weeks 5–6</a>: drawing a flower on a 3×3 grid from instructions.</li>
+</ul>
+<h3 id="p7-wizard-of-oz" tabindex="-1">P7. Wizard of Oz ⚪️</h3>
+<ul>
+<li>🎯 Testing a smart system that doesn't exist yet.</li>
+<li>🔧 A hidden person plays the system; watch how people respond. Video tricks and stop motion also work.</li>
+<li>📍 Mentioned in <a class="internal-link" target="" data-note-icon="" href="/week-03-video-ethnography/">week 3</a>: controlling Netflix with gestures.</li>
+</ul>
+<h3 id="p8-fusion-360-moves" tabindex="-1">P8. Fusion 360 moves 🟢</h3>
+<ul>
+<li>🎯 Modelling a physical part.</li>
+<li>🔧 <strong>Sketch in 2D first</strong>, then: extrude (pull up) · revolve (spin, for circular) · fillet/chamfer (edges) · shell (hollow) · project (copy geometry) · section analysis (check joinery).</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-02-intro-labs/">Week 2</a>: bird feeder.</li>
+</ul>
+<hr>
+<h1 id="tray-s-share-and-amp-feedback" tabindex="-1">Tray S: Share &amp; feedback</h1>
+<h3 id="s1-context-observation-impact-next" tabindex="-1">S1. Context → observation → impact → next ⚪️</h3>
+<ul>
+<li>🎯 One specific event, especially a difficult one.</li>
+<li>🔧 <code>In (event), I saw (fact). It affected (team/work) by ____. Next time, ____.</code></li>
+<li>📍 Introduced in <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">week 1</a>.</li>
+</ul>
+<h3 id="s2-start-stop-continue" tabindex="-1">S2. Start / stop / continue 🟢</h3>
+<ul>
+<li>🎯 End of a project or sprint.</li>
+<li>🔧 Each person gives each teammate one or more of each. Make them actionable.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-01-team-building/">Week 1</a>: wallet project. <a class="internal-link" target="" data-note-icon="" href="/week-04-intro-interaction-design/">Week 4</a>: both ways.</li>
+<li>💡 Mine to keep reading: stop saying &quot;it's fine&quot;, don't compete, go easier on myself, draw more. Keep: notes, good questions, synthesis.</li>
+</ul>
+<h3 id="s3-story-chapters" tabindex="-1">S3. Story chapters 🟢</h3>
+<ul>
+<li>🎯 Presenting people or research.</li>
+<li>🔧 Arrive → meet the person → what drives them → how they do it → a memory → close. <strong>Get to the point fast.</strong></li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-03-video-ethnography/">Week 3</a>: Riddhi's video.</li>
+</ul>
+<h3 id="s4-process-trail" tabindex="-1">S4. Process trail 🟢</h3>
+<ul>
+<li>🎯 Portfolio, reviews, stakeholders asking &quot;why this?&quot;</li>
+<li>🔧 Questions → first sketch → prototype → what changed and why → final → learnings. Photograph people testing.</li>
+<li>📍 <a class="internal-link" target="" data-note-icon="" href="/week-02-intro-labs/">Week 2</a>: bird feeder deck. <a class="internal-link" target="" data-note-icon="" href="/week-05-06-programming/">Weeks 5–6</a>: &quot;documenting work is super important&quot;.</li>
+</ul>
+<hr>
+<h1 id="combos" tabindex="-1">Combos</h1>
+<p>Tools snapped together for real-life jobs ✏️</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Sequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kick off a project</strong></td>
+<td><code>T1</code> → <code>T3</code> → <code>T5</code> → <code>L6</code></td>
+</tr>
+<tr>
+<td><strong>A stakeholder hands me a solution</strong></td>
+<td><code>M4</code> → <code>L2</code> → <code>M2</code> → <code>F1</code></td>
+</tr>
+<tr>
+<td><strong>Research sprint</strong></td>
+<td><code>L6</code> → <code>L3</code> + <code>L4</code> → <code>L1</code> → <code>L5</code> → <code>M1</code> → <code>M2</code> → <code>M3</code></td>
+</tr>
+<tr>
+<td><strong>One-day concept</strong></td>
+<td><code>F1</code> → <code>I1</code> → <code>I2</code> → <code>D1</code> → <code>P1</code> → <code>P2</code> → <code>S2</code></td>
+</tr>
+<tr>
+<td><strong>Fix an existing product</strong></td>
+<td><code>L1</code> → <code>X3</code> → <code>X4</code> → <code>F1</code> → <code>P2</code> → test</td>
+</tr>
+<tr>
+<td><strong>Design a new interaction</strong></td>
+<td><code>F1</code> → <code>X1</code> → <code>X2</code> → <code>I4</code> → <code>X6</code> → <code>P2</code></td>
+</tr>
+<tr>
+<td><strong>&quot;We have this cool tech&quot;</strong></td>
+<td><code>P4</code> → <code>I3</code> → <code>D1</code> → <code>P5</code> → <code>S4</code></td>
+</tr>
+<tr>
+<td><strong>Policy or sustainability problem</strong></td>
+<td><code>L6</code> → <code>L7</code> → <code>M6</code> → <code>M4</code> → <code>F3</code> → <code>F1</code></td>
+</tr>
+<tr>
+<td><strong>Physical product</strong></td>
+<td><code>F3</code> → sketch → <code>P2</code> → feedback → <code>P3</code> → <code>P8</code></td>
+</tr>
+<tr>
+<td><strong>Team is in trouble</strong></td>
+<td><code>T4</code> → <code>S1</code> → reopen <code>T3</code> → <code>T5</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>CIID's mantra is the master sequence: <strong>Listen</strong> (L, M, F) → <strong>Build</strong> (I, D, X, P) → <strong>Test</strong> (back to L) → <strong>repeat</strong>. T and S run throughout.</p>
+<hr>
+<h1 id="workbench" tabindex="-1">Workbench</h1>
+<p><strong>Sharpen next</strong> (the ⚪️ tools): <code>T4</code> <code>M3</code> <code>M4</code> <code>M5</code> <code>F3</code> <code>I1</code> <code>I2</code> <code>X3</code> <code>X4</code> <code>X5</code> <code>X6</code> <code>P7</code> <code>S1</code>. Pick one per week and use it on purpose.</p>
+<p><strong>Add a tool</strong></p>
+<pre><code>### Code. Name ⚪️/🟡/🟢
+- 🎯 When to reach for it:
+- 🔧 How:
+- 📍 Where we used it:
+- ⚠️ Watch out:
+</code></pre>
+<p><strong>Field log</strong></p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Project</th>
+<th>Tool</th>
+<th>What happened</th>
+<th>Next time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+
+      
+      
+      
+      
+    </main>
+
+    
+    
+<div class="floating-actions floating-bottom-right">
+    <button type="button" class="page-panel-toggle page-panel-fab" aria-controls="page-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+        <i data-lucide="panel-right"></i>
+    </button>
+    
+</div>
+
+
+        <script>
+      if (window.location.hash) {
+        document.getElementById(window.location.hash.slice(1)).classList.add('referred');
+      }
+      window.addEventListener('hashchange', (evt) => {
+        const oldParts = evt.oldURL.split("#");
+        if (oldParts[1]) {
+          document.getElementById(oldParts[1]).classList.remove('referred');
+        }
+        const newParts = evt.newURL.split("#");
+        if (newParts[1]) {
+          document.getElementById(newParts[1]).classList.add('referred');
+        }
+      }, false);
+      const url_parts = window.location.href.split("#")
+      const url = url_parts[0];
+      const referrence = url_parts[1];
+      document.querySelectorAll(".cm-s-obsidian > *[id]").forEach(function (el) {
+        el.ondblclick = function(evt) {
+          const ref_url = url + '#' + evt.target.id
+          navigator.clipboard.writeText(ref_url);
+      }
+      });
+
+      
+    </script>
+    
+
+
+    
+    
+    
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer>
+  document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons({
+      attrs: { class: ['svg-icon'] }
+    });
+  });
+</script>
+
+    
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".obsidian-bases-views").forEach(function(container) {
+    var toggle = container.querySelector(".obsidian-bases-active-view");
+    var dropdown = container.querySelector(".obsidian-bases-dropdown");
+    var items = container.querySelectorAll(".obsidian-bases-dropdown-item");
+    var panels = container.querySelectorAll(".obsidian-bases-view-panel");
+    var nameEl = container.querySelector(".obsidian-bases-active-view-name");
+    var countEl = container.querySelector(".obsidian-bases-count-value");
+
+    if (!toggle || !dropdown) return;
+
+    // Toggle dropdown on click
+    toggle.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var open = dropdown.style.display !== "none";
+      dropdown.style.display = open ? "none" : "block";
+      toggle.setAttribute("aria-expanded", !open);
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener("click", function() {
+      dropdown.style.display = "none";
+      toggle.setAttribute("aria-expanded", "false");
+    });
+
+    // Switch view on item click
+    items.forEach(function(item) {
+      item.addEventListener("click", function(e) {
+        e.stopPropagation();
+        var idx = this.getAttribute("data-view-index");
+
+        // Update active states
+        items.forEach(function(el) { el.classList.remove("active"); });
+        this.classList.add("active");
+
+        // Switch panels
+        panels.forEach(function(p) { p.style.display = "none"; });
+        var target = container.querySelector('.obsidian-bases-view-panel[data-view-index="' + idx + '"]');
+        if (target) target.style.display = "block";
+
+        // Update toolbar button text and icon
+        var icon = this.querySelector(".obsidian-bases-view-icon");
+        var activeIcon = toggle.querySelector(".obsidian-bases-view-icon");
+        if (icon && activeIcon) activeIcon.replaceWith(icon.cloneNode(true));
+        if (nameEl) nameEl.textContent = this.textContent.trim();
+
+        // Update result count
+        if (countEl && target) {
+          var rows = target.querySelectorAll("tbody tr:not(.obsidian-base-group-row), .obsidian-base-card, .obsidian-base-list li");
+          countEl.textContent = rows.length;
+        }
+
+        // Close dropdown
+        dropdown.style.display = "none";
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  });
+
+  // Format date cells. The timestamps plugin formats .human-date spans with
+  // the garden's configured format when it's enabled; any left empty here
+  // get a locale format so date columns never render blank.
+  document.querySelectorAll(".obsidian-bases-views .human-date").forEach(function(el) {
+    if (el.textContent.trim() !== "") return;
+    var value = (el.getAttribute("data-date") || "").trim();
+    var dateOnly = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    // Date-only values are calendar days, not instants: build them in
+    // local time so the viewer's timezone can't shift the day
+    var date = dateOnly
+      ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+      : new Date(value);
+    if (isNaN(date.getTime())) {
+      el.textContent = value;
+      return;
+    }
+    var options = { year: "numeric", month: "short", day: "numeric" };
+    if (!dateOnly) {
+      options.hour = "numeric";
+      options.minute = "2-digit";
+    }
+    el.textContent = date.toLocaleString(undefined, options);
+  });
+
+  // Fill in dynamic date placeholders (today/now)
+  document.querySelectorAll(".bases-dynamic-date").forEach(function(el) {
+    var type = el.getAttribute("data-type");
+    var now = new Date();
+    if (type === "today") {
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      el.textContent = y + "-" + m + "-" + d;
+    } else if (type === "now") {
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      var h = String(now.getHours()).padStart(2, "0");
+      var min = String(now.getMinutes()).padStart(2, "0");
+      el.textContent = y + "-" + m + "-" + d + " " + h + ":" + min;
+    }
+  });
+});
+</script>
+
+    <style>
+  .excalidraw-svg .excalidraw-embedded-note-content {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    /* Same theming as the link preview tooltip, so the note content is
+       styled coherently with the rest of the site */
+    background: var(--background-primary);
+    color: var(--text-normal);
+    padding: 0.5em 1em;
+    font-size: 0.8em;
+    border: 1px solid var(--background-modifier-border, #e3e3e3);
+    border-radius: 4px;
+    box-sizing: border-box;
+    unicode-bidi: plaintext;
+  }
+</style>
+<script>
+  // Embedded notes inside Excalidraw drawings are published as same-origin
+  // iframes of the note's page. Like the link preview tooltip, extract just
+  // the note content from the loaded page and show that instead of the
+  // full framed page with all its UI.
+  window.addEventListener("load", function () {
+    document
+      .querySelectorAll("iframe.excalidraw-embedded-note")
+      .forEach(function (frame) {
+        function showNoteContent() {
+          var doc;
+          try {
+            doc = frame.contentDocument;
+          } catch (e) {
+            return;
+          }
+          if (!doc) return;
+
+          var content = doc.querySelector(".content");
+          if (!content) return;
+
+          var noteDiv = document.createElement("div");
+          noteDiv.className = "excalidraw-embedded-note-content";
+          noteDiv.innerHTML = content.innerHTML;
+          frame.parentNode.replaceChild(noteDiv, frame);
+        }
+
+        if (
+          frame.contentDocument &&
+          frame.contentDocument.readyState === "complete" &&
+          frame.contentDocument.querySelector(".content")
+        ) {
+          showNoteContent();
+        } else {
+          frame.addEventListener("load", showNoteContent);
+        }
+      });
+  });
+</script>
+
+  </body>
+</html>

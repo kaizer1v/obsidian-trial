@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: only dark">
+  <head>
+    <title>week-05-06-programming</title>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<script type="importmap">
+{
+  "imports": {
+    "d3-force": "https://cdn.jsdelivr.net/npm/d3-force@3.0.0/+esm",
+    "d3-selection": "https://cdn.jsdelivr.net/npm/d3-selection@3.0.0/+esm",
+    "d3-zoom": "https://cdn.jsdelivr.net/npm/d3-zoom@3.0.0/+esm",
+    "d3-drag": "https://cdn.jsdelivr.net/npm/d3-drag@3.0.0/+esm"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+
+<script async type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true });
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js" integrity="sha512-hpZ5pDCF2bRCweL5WoA0/N1elet1KYL5mx3LP555Eg/0ZguaHawxNvEjF6O3rufAChs16HVNhEc6blF/rZoowQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-sv0slik/5O0JIPdLBCR2A3XDg/1U3WuDEheZfI/DI5n8Yqc3h5kjrnr46FGBNiUAJF7rE4LHKwQ/SoSLRKAxEA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script>
+    // Create callout icons
+    window.addEventListener("load", () => {
+        document.querySelectorAll(".callout").forEach((elem) => {
+            const icon = getComputedStyle(elem).getPropertyValue('--callout-icon');
+            const iconName = icon && icon.trim().replace(/^lucide-/, "");
+
+            if (iconName) {
+                const calloutTitle = elem.querySelector(".callout-title");
+
+                if (calloutTitle) {
+                    const calloutIconContainer = document.createElement("div");
+                    const calloutIcon = document.createElement("i");
+
+                    calloutIconContainer.appendChild(calloutIcon);
+                    calloutIcon.setAttribute("data-lucide", iconName);
+                    calloutIconContainer.setAttribute("class", "callout-icon");
+                    calloutTitle.insertBefore(calloutIconContainer, calloutTitle.firstChild);
+                }
+            }
+        });
+
+        lucide.createIcons();
+
+        // Collapse callouts
+        Array.from(document.querySelectorAll(".callout.is-collapsible")).forEach((elem) => {
+            elem.querySelector('.callout-title').addEventListener("click", (event) => {
+                if (elem.classList.contains("is-collapsed")) {
+                    elem.classList.remove("is-collapsed");
+                } else {
+                    elem.classList.add("is-collapsed");
+                }
+            });
+        });
+    });
+</script>
+
+
+<script defer src="https://fastly.jsdelivr.net/npm/@alpinejs/persist@3.11.1/dist/cdn.min.js"></script>
+<script defer src="https://fastly.jsdelivr.net/npm/alpinejs@3.11.1/dist/cdn.min.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism-okaidia.min.css" integrity="sha512-mIs9kKbaw6JZFfSuo+MovjU+Ntggfoj8RwAmJbVXQ5mkAX5LlgETQEweFPI18humSPHymTb5iikEOKWF7I8ncQ==" crossorigin="anonymous" referrerpolicy="no-referrer" async>
+<script src="https://fastly.jsdelivr.net/npm/whatwg-fetch@3.6.2/dist/fetch.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" async></script>
+    <link href="/styles/obsidian-base.css" rel="stylesheet">
+    <link href="/styles/_theme.d92311c2.css" rel="stylesheet">
+
+<link href="/styles/digital-garden-base.css" rel="stylesheet">
+
+<link href="/styles/custom-style.css" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+
+
+
+
+<style></style>
+
+    
+    
+    
+    
+  </head>
+  
+    
+
+    
+    
+    
+  
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" style="text-decoration: none;">
+                
+                    <h1 style="margin: 15px !important;">Digital Garden</h1>
+                
+            </a>
+        </div>
+        <div class="navbar-actions">
+            
+
+            
+<button type="button" class="page-panel-toggle" aria-controls="page-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+    <i data-lucide="panel-right"></i>
+</button>
+
+        </div>
+    </nav>
+    
+
+
+
+    
+      <header>
+        
+        <div class="header-meta">
+          
+        </div>
+      
+      
+      
+      
+      </header>
+      
+      
+      
+      
+      <h1 id="intro-to-programming-creative-coding" tabindex="-1">Intro to Programming / Creative coding</h1>
+<ul>
+<li>Dennis Paul - <a href="https://www.ciid.dk/community/dennis-paul" target="_blank" class="external-link">https://www.ciid.dk/community/dennis-paul</a> (Munich, Germany)</li>
+<li>Jose of course</li>
+</ul>
+<ul>
+<li>Dennis is a German, from Munich. Loves nerd t-shirts. Loves cycling and hates 'mobile' stands on his bike(cycle).</li>
+<li>Dennis also had an exhibition called 'Backroom' - exhibited sounds</li>
+</ul>
+<p>🤗 Excited about this week</p>
+<p><strong>What is my relationship with programming?</strong></p>
+<ul>
+<li>Interesting question</li>
+<li>I have used it to quite an extent - a lot of python and javascript</li>
+<li>python for running processes, data crunching ()</li>
+<li>data visualisation (d3), react</li>
+<li>Almost every attempt to solve any problems was by programming it</li>
+</ul>
+<p>Really excited about doing this from a very fresh perspective</p>
+<blockquote>
+<p>2 is the oddest prime</p>
+</blockquote>
+<hr>
+<h1 id="day-01" tabindex="-1">Day 01</h1>
+<p><strong>Exercise 01</strong></p>
+<ul>
+<li>on the centre of an A4 sheet</li>
+<li>draw vertices for 3 by 3 grid (there should be 3 x 3 dots)</li>
+<li>let's name these dots using coordinates (x, y) - where x is row (left to right) &amp; y is column (top to bottom)</li>
+<li>so, (1, 1) is top left dot &amp; (3, 3) is bottom right dot</li>
+<li>draw the 2 diagonals crossing through the mid-point</li>
+<li>connect the same sided corner dots with an arch so (1, 1) arch connects to (1, 3) &amp; (1, 3) connects to (3, 3) and so on...</li>
+<li>this should look like a flower</li>
+<li>connect the remaining mid-point dots in the shape of a diamond (tilted square) - inside the flower</li>
+<li>and now for the inner diamond, connect the adjacent vertices with an bulging arch, such that the arch passes through the outer vertex for each</li>
+</ul>
+<p>We spoke about what &quot;creative coding&quot; is. The idea of the output not necessarily being solving a problem. We shared a lot of work from various people (see reference section)</p>
+<p>In many ways, in creative coding, you focus on the 'system' that generates the outcome rather than the outcome directly</p>
+<p>We installed and played around with processing</p>
+<hr>
+<h1 id="day-02" tabindex="-1">Day 02</h1>
+<p>We looked at some ways of 'interacting' using programming. Essentially, the interface by default that a program gives us are mouse and keyboard related. For example, <code>mouseClick</code> or <code>onMouseClick</code>, <code>mouseMove</code> etc. These are interfaces that allow you to interact with the program. Similary, there are keyboard functions as well as touch methods. Playing with these is a fun way to make the sketch more fun. The other thing that javascript specifically enables us to do with interacting is, to leverage HTML inputs as well - which means, you can use input types like text, option selection or even range dragger etc. and use these to manipulate the program</p>
+<p>It prompted me to think about doing creative coding in a different way.</p>
+<p>Some of the functions that we explored are <code>map</code>, mouse events as well as <code>random</code></p>
+<ul>
+<li>map</li>
+<li>random</li>
+<li>constants: frameCount, frameRate, width, height</li>
+<li>2D primitives: circle, rect, line, arc, triangle</li>
+<li>colour related: background, fill</li>
+<li>events: mouseMove, mouseX, mouseDragged, mouseMove etc.</li>
+<li>beginShape, endShape, vertex</li>
+<li>make your emoticon (my face)</li>
+<li>Question: Why bezier has 3 vertices</li>
+</ul>
+<p>made a face, added animation on events</p>
+<hr>
+<h1 id="day-06-w2" tabindex="-1">Day 06 (W2)</h1>
+<p>The brief this week is something I can think about as a portfolio piece. An installation, a screenbased, a performance etc. something that I can continue to work on later as well. The main idea of this brief is to focus on the program mainly, although the output expectation is not a processing sketch.</p>
+<pre><code>we ask you to produce a project that is SMALL ( as in WEIRD / CUTE / ABSURD / DADA / DIRTY / NAÏVE / QUEER / NON-NORMAL or simply situated in the very SPECIFIC ). engage with *computation* in a way you find suiting for *you*. move away from the *normal* modes of presentation and interaction ( e.g computer keyboard, laptop screen ). you may use anything at your disposal e.g: sensors, machines, screens, projectors, dogs, fellow students, fruits, smallness, simplicity, context. think about it over the weekend and present your idea on monday. plan *small* and iterate. *trust the process*. ♥ the computer.
+</code></pre>
+<p><strong>Thoughts on this</strong></p>
+<ul>
+<li>something that a dog</li>
+<li>show us something what a computer means, beyond the screen</li>
+<li>try negotiating challenges a computer provides (don't forget we are 'designers')</li>
+<li>something that is iterative in nature</li>
+<li>simplicity is often hard to achieve (SMALL, humble)</li>
+</ul>
+<p>rotate a screen, tiny tiny screen (siftables), multiple CTR monitors, TV monitors (think matrix). Just project on deep uneven surfaces - only to be seeing from point of view. use lights. screens are generally designed to be.</p>
+<h2 id="working-on-the-brief-nelson-siddhant" tabindex="-1">Working on the Brief (Nelson, Siddhant)</h2>
+<p><strong>Brainstorming</strong></p>
+
+<li>
+<p>interactive projection mapping</p>
+</li>
+<li>
+<p>measure of success</p>
+</li>
+<li>
+<p>computer vision</p>
+</li>
+<li>
+<p>media pipe, openCV</p>
+</li>
+<li>
+<p>filters,</p>
+</li>
+<li>
+<p>data -&gt; projection -&gt;</p>
+</li>
+<li>
+<p>fun, humourous, challenging of making it interesting</p>
+</li>
+<li>
+<p>artsy:</p>
+</li>
+
+ takeaway: I want to do something simple (takes simplicity of it and extrapolate it)
+
+
+ takeaway: Extrapolate simplicity
+
+
+ takeaway: let the people experience
+
+
+<ol>
+<li>projection</li>
+<li>body movement</li>
+<li>game</li>
+<li>*fun/funny</li>
+<li>🚨 constraint: no physical computing</li>
+</ol>
+<p><strong>what all can I do with my body?</strong></p>
+<ul>
+<li>
+<p>projection body of the dancing to do funny poses and dancing</p>
+</li>
+<li>
+<p>gets progressively harder (harder to make poses)</p>
+</li>
+<li>
+<p>game aspect: people do this simultaneously eg: chicken dance vs bharatnatyam pose</p>
+</li>
+<li>
+<p>karate. projection of again body poses</p>
+</li>
+<li>
+<p>make two people do that</p>
+</li>
+<li>
+<p>the act of doing it in person is fun/funny</p>
+</li>
+<li>
+<p>rock/paper/scissor on projection with the computer</p>
+</li>
+<li>
+<p>game aspect: its a game in itself, progressively 'harder to predict'</p>
+</li>
+<li>
+<p>*not really funny (<em>per se</em>)</p>
+</li>
+<li>
+<p>face exercise: make face gestures to translate / simulate other game</p>
+</li>
+<li>
+<p>using face as a medium to move a car towards finishline</p>
+</li>
+<li></li>
+<li>
+<p>translating sound into a visual</p>
+</li>
+<li>
+<p>singing / voice to make visual art</p>
+</li>
+<li>
+<p>*not a game <em>per se</em></p>
+</li>
+<li>
+<p>translating voice pitch for them to make them play a game</p>
+</li>
+<li>
+<p>shout loud to go faster vs deep voice to go slower</p>
+</li>
+<li>
+<p>game: just an obstacle course (eg: make the ball reach the finish line)</p>
+</li>
+<li>
+<p>blow harder on the mic to make the ball move</p>
+</li>
+<li>
+<p>game: for ball to reach the finish line (obstacle course)</p>
+</li>
+<li></li>
+<li>
+<p>digital swim: swim in a pool of fishes, use body movement to move fishes away</p>
+</li>
+<li>
+<p>game: make all the fishes get into the fishnet 🥹</p>
+</li>
+<li></li>
+<li>
+<p>dodge ball: move your body to avoid getting hit by a cannon</p>
+</li>
+<li>
+<p>game: obstacle course type, long you go you win</p>
+</li>
+</ul>
+<p>MODEL</p>
+ - face/hands/voice/body<br>
+ - obstacle course/guess-quiz/puzzle/improv
+<ul>
+<li><a href="https://google-ai-edge.github.io/mediapipe-samples-web/#/vision/image_classifier" target="_blank" class="external-link">mediapipe</a></li>
+<li></li>
+</ul>
+<h1 id="day-07-w2" tabindex="-1">Day 07 (W2)</h1>
+<ul>
+<li>Microexcursions on umfeld by dennis p paul (<a href="https://www.dennisppaul.de/collection/selected-works/" target="_blank" class="external-link">https://www.dennisppaul.de/collection/selected-works/</a>) &amp; his projects<br>
+-&gt; <a href="https://umfeld.dennisppaul.de/" target="_blank" class="external-link">https://umfeld.dennisppaul.de/</a> &amp; <a href="https://codeberg.org/dennisppaul" target="_blank" class="external-link">codeberg like github but opensourced + german</a></li>
+<li>Umfeld is a library for processing</li>
+<li>writing stuff on 'C' and openFrameworks</li>
+<li>he writes and documents his <a href="https://notepad.hfk-bremen.de/R5PdnowRR3Wa0mJoTS2jzA?edit" target="_blank" class="external-link">notes</a></li>
+<li>umfeld is an opensource project and is a homebrew plugin (for opensource mac stuff)</li>
+<li>Jose spoke about OSC - open sound control prototol for device-to-device communication...</li>
+</ul>
+<h1 id="day-08-w2" tabindex="-1">Day 08 (W2)</h1>
+<ul>
+<li><code>Keystone</code> is a processing library for doing projection mapping</li>
+</ul>
+<h1 id="day-09-w2" tabindex="-1">Day 09 (W2)</h1>
+<ul>
+<li>Documenting work is super important (*please click photos of people testing)</li>
+</ul>
+<p>Enhancements</p>
+<ul>
+<li>sounds</li>
+<li>graphics + directions</li>
+<li>reduce to 3 lives in dodgeball</li>
+</ul>
+<h1 id="day-10-w2-final-day" tabindex="-1">Day 10 (W2) - Final Day</h1>
+<ul>
+<li>AI changes a lot of things, we had to figure out how it would function and then define the form of interactions (esp with gestures)</li>
+<li>We looked in to gestures as the primary</li>
+</ul>
+<hr>
+<h1 id="fun-to-do" tabindex="-1">Fun To Do</h1>
+<ul>
+<li>
+<p>Make somethings, has synthesiser access (graphic stuff), ask Jose &amp; Dennis about this</p>
+</li>
+<li>
+<p>Try to teach people, share information, guide others</p>
+</li>
+<li>
+<p>Maybe I can do some additional stuff like, finish an online series of work on p5js + Danielshiffman</p>
+</li>
+<li>
+<p>Explore all the main functions in p5js and then just use combinations of them to create art</p>
+</li>
+<li>
+<p>explore how to write an app for homebrew</p>
+</li>
+<li>
+<p>how to write a processing library?!</p>
+</li>
+<li>
+<p>wtf is c-make (for &quot;building&quot; apps) and how it works</p>
+</li>
+<li>
+<p>wtf are shaders and how they work</p>
+</li>
+<li>
+<p>wtf is processing vs p5 vs openframeworks</p>
+</li>
+<li>
+<p>how-tf does vscode works, can I write some plugins for myself?</p>
+</li>
+<li>
+<p>hack macos and write custom shortcuts / commands and ifttt stuff</p>
+</li>
+<li>
+<p>check</p>
+</li>
+</ul>
+<h1 id="references" tabindex="-1">References</h1>
+<ul>
+<li><a href="https://docs.google.com/document/d/1BBSDAW-NRDfONFXtQ037S3bQrBgcIdCHcxOHLijpO-M/edit?tab=t.0#heading=h.9flud76ec1uf" target="_blank" class="external-link">https://docs.google.com/document/d/1BBSDAW-NRDfONFXtQ037S3bQrBgcIdCHcxOHLijpO-M/edit?tab=t.0#heading=h.9flud76ec1uf</a></li>
+<li>A book &quot;The Craftsman&quot; by Richard Sennett</li>
+<li>Zach Lieberman = the creator of OpenFrameworks &amp; pioneer of creative coder</li>
+<li>School of poetic computation (check that out)</li>
+<li>Joshua Davis : <a href="http://praystation.com" target="_blank" class="external-link">praystation.com</a></li>
+<li>manolo gamboa naon <a href="https://www.katevassgalerie.com/manoloide" target="_blank" class="external-link">https://www.katevassgalerie.com/manoloide</a></li>
+<li>casey reas</li>
+<li><a href="http://code-poems.com/" target="_blank" class="external-link">http://code-poems.com/</a></li>
+<li>Daniel Shiffman of course 👌</li>
+<li>casey reas + ben fry -- processing: a programming handbook for visual designers and artists (2007)</li>
+<li>daniel shiffman -- learning processing (2009)</li>
+<li>daniel shiffman -- the nature of code (2013)</li>
+<li>demoscene - sub culture on writing</li>
+<li><a href="https://programmingdesignsystems.com/shape/procedural-shapes/index.html#procedural-shapes-qYPzCLg" target="_blank" class="external-link">Programming design systems</a> - a reference from coding train's <a href="https://www.youtube.com/watch?v=76fiD5DvzeQ" target="_blank" class="external-link">video on customShapes</a></li>
+<li>Also a brilliant library that can be used <a href="https://verse.works/" target="_blank" class="external-link">with p5</a> also <a href="https://github.com/acamposuribe/p5.brush" target="_blank" class="external-link">p5.brush</a></li>
+</ul>
+<h1 id="notes-my-thoughts" tabindex="-1">Notes / My Thoughts</h1>
+<p>I loved the first intro exercise, where people were paired (or sequential) and the human had to act as a computer. It was about providing clear instructions to someone</p>
+<p>Creative coding can be a method of defining the visual and then using those algorithms to the attach it to 'data' would be a very cool thing</p>
+<p>I played around with p5 and learnt about</p>
+<ol>
+<li>generating in a grid / circular (PI) pattern</li>
+<li>randomising variables while generating, like fill, strokes, positions, sizes etc.</li>
+<li>make custom shapes</li>
+</ol>
+<p>To explore</p>
+<ol>
+<li>motion</li>
+<li>smooth generators, rather than random generators (use noise)</li>
+<li>make game/interactive stuff</li>
+<li>text/glyphs/typography</li>
+<li>just ascii art</li>
+<li>just pixel art</li>
+</ol>
+<p>While the first week was something that felt a little bit of a refresher, feeling lazy and slow without using AI was also a thing. Everyone was using an AI.</p>
+<p>On being a designer and working with briefs. Briefs are something that are precise and clear, sometimes, they act as constraints - an inner possiblity that everyone would product similar things. Its also an invitiation to question it, re-write it, get a sense of it's attitude. It's successful, if you make up ending something that matters to you. You can also take it at face value vs you can question it.</p>
+<blockquote>
+<p>what is 'creative coding'?</p>
+</blockquote>
+<p>projection mapping</p>
+<ul>
+<li>
+<p>Generally did push me to think beyond the problem/solving space, really trying to be 'creative' and play a role that I haven't played before.</p>
+</li>
+<li>
+<p>spike solution: timebox and do quick prototyping with programming</p>
+</li>
+</ul>
+<h2 id="learnings" tabindex="-1">Learnings</h2>
+<ul>
+<li>keep brainstorming very visual</li>
+<li>solve with the bare-minimum things first. break the problems into smaller and managable pieces and make it work for minimal resources. which means, solve and visualise, act it out in a way that it starts to reveal unplanned, unthought-of, unforeseen points.</li>
+<li>think about affordances, interactions, intro to IxD stuff</li>
+<li>using AI might not 'help me connect' me to the end product? how closely/far-away is the creator connected to AI generated product.</li>
+</ul>
+<write>
+**Different approach of designing in the real world**
+- in the real world, there's a piece of technology that is interesting and then finding ways to applying to interactive form of or a applying it to a different domain that didn't have that technology
+- 
+</write>
+AI definitely has helped me be more of the 'designer' and worry less about the 'technical' feasibilties of it. Although, there's a degree to which I get to work with the tech side of things, I still decide the library, the approach, be more specific about the functions to write and then let AI do the nitty-gritty stuff. This definitely gives me the autonomy & control of the implementation approach + mainly the "design" of the product along with how it'll function. I also get to spend more time on the research
+<p>In this approach, I almost have a fine-tuned model that specifically to do specific tasks</p>
+<ul>
+<li>
+<p>But the question is 'who owns this product'. There was product manager, a bunch of software developers, a few designers, a few marketing &amp; sales folks etc. did only the developers owned the product?</p>
+</li>
+<li>
+<p>Another analogy, metaphor of command-line/terminal -&gt; desktop with a UI. We have been abstracting the hard stuff to make it easier. So for someone who didn't know</p>
+</li>
+<li>
+<p>One more analogy, walking vs taking a cab vs driving. Walking is manual, but lets you smell the flowers, go slow, enjoy, take photos vs cab is just getting from here to there. It's gotten a choice</p>
+</li>
+<li>
+<p>break it to really small stuff and then even if you are using AI, do it in chunks so that the problems are still isolated.</p>
+</li>
+<li>
+<p>Even before AI, I personally always believed coding as a way to achieve harmony and is part of design, at least for digital products. In essence, it is equivalent to the clay a potter plays with, the wood for worker who crafts with or a construction material an architect designs with.</p>
+</li>
+</ul>
+<p>ref: <a href="https://www.jonkolko.com/writing/notes/9" target="_blank" class="external-link">https://www.jonkolko.com/writing/notes/9</a></p>
+<ul>
+<li>Write about micro excursions as a thing-todo, within academia + even within design teams. it would be nice for everyone within the team to do a micro-excursion to learn about others and a way to teach the skills one has to others. Something that we did at SAP.</li>
+</ul>
+<hr>
+<h1 id="summary" tabindex="-1">Summary</h1>
+<p><strong>In a nutshell:</strong> Creative coding is about designing the <em>system</em> that generates an outcome. Keep it small, iterate, and treat code as a material, the way a potter treats clay.</p>
+<h2 id="week-1-the-basics" tabindex="-1">Week 1: the basics</h2>
+<ul>
+<li><strong>Human as computer:</strong> drawing from written instructions showed how clear instructions need to be.</li>
+<li><strong>Processing / p5:</strong> primitives, colour, custom shapes (<code>beginShape</code>, <code>vertex</code>, <code>endShape</code>), <code>map</code>, <code>random</code> and constants such as <code>frameCount</code>.</li>
+<li><strong>Interaction:</strong> mouse, keyboard and touch events, plus HTML inputs (text, select, range) to control a sketch.</li>
+<li><strong>Practice:</strong> an animated face, grid and circular patterns, randomised fills, strokes, positions and sizes.</li>
+</ul>
+<h2 id="week-2-a-small-weird-project" tabindex="-1">Week 2: a small, weird project</h2>
+<ul>
+<li><strong>Brief:</strong> make something small, specific and computational, away from the normal laptop and keyboard.</li>
+<li><strong>Team takeaways:</strong> extrapolate simplicity and let people experience it. Constraint: no physical computing.</li>
+<li><strong>Ideation model:</strong> <em>interaction</em> (face, hands, voice, body) × <em>game</em> (obstacle course, quiz, puzzle, improv).</li>
+<li><strong>Direction:</strong> projection, body movement and play, including a dodgeball game, with gestures as the primary interaction.</li>
+<li><strong>Tools met:</strong> MediaPipe, OpenCV, Keystone (projection mapping), Umfeld, openFrameworks, OSC (Open Sound Control).</li>
+</ul>
+<h2 id="key-learnings" tabindex="-1">Key learnings</h2>
+<ul>
+<li>Keep brainstorming visual, and act ideas out to reveal what you didn't foresee.</li>
+<li>Solve the bare minimum first; break problems into small, manageable pieces.</li>
+<li><strong>Spike solutions:</strong> timebox quick prototypes in code.</li>
+<li>A brief is both a constraint and an invitation to question and rewrite it. It succeeds if you end up making something that matters to you.</li>
+<li>Document the work, especially people testing it.</li>
+</ul>
+<h2 id="on-ai-and-authorship" tabindex="-1">On AI and authorship</h2>
+<ul>
+<li>AI lets me be more of a designer: I choose the library, approach and functions, and it does the nitty-gritty.</li>
+<li>It may also weaken my connection to the final product. Who owns it?</li>
+<li><strong>Analogies:</strong> terminal → desktop UI (abstraction), and walking vs driving vs taking a cab (each is a choice).</li>
+<li>If using AI, work in small chunks so problems stay isolated.</li>
+</ul>
+<h2 id="to-pursue" tabindex="-1">To pursue</h2>
+<ul>
+<li><strong>Explore:</strong> motion, noise over pure randomness, games, typography, ASCII and pixel art, shaders, CMake, writing a Processing library, VS Code plugins.</li>
+<li><strong>Write:</strong> designing from a technology outwards, AI and ownership, and micro-excursions as a team practice.</li>
+</ul>
+<h2 id="loose-ends" tabindex="-1">Loose ends</h2>
+<ul>
+<li><em>Why does bezier have 3 vertices?</em> <code>bezierVertex</code> takes two control points and an end point; the start is the previous vertex.</li>
+<li>Day 10 doesn't record the final outcome or how people responded.</li>
+</ul>
+
+      
+      
+      
+      
+    
+
+    
+    
+<div class="floating-actions floating-bottom-right">
+    <button type="button" class="page-panel-toggle page-panel-fab" aria-controls="page-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+        <i data-lucide="panel-right"></i>
+    </button>
+    
+</div>
+
+
+        <script>
+      if (window.location.hash) {
+        document.getElementById(window.location.hash.slice(1)).classList.add('referred');
+      }
+      window.addEventListener('hashchange', (evt) => {
+        const oldParts = evt.oldURL.split("#");
+        if (oldParts[1]) {
+          document.getElementById(oldParts[1]).classList.remove('referred');
+        }
+        const newParts = evt.newURL.split("#");
+        if (newParts[1]) {
+          document.getElementById(newParts[1]).classList.add('referred');
+        }
+      }, false);
+      const url_parts = window.location.href.split("#")
+      const url = url_parts[0];
+      const referrence = url_parts[1];
+      document.querySelectorAll(".cm-s-obsidian > *[id]").forEach(function (el) {
+        el.ondblclick = function(evt) {
+          const ref_url = url + '#' + evt.target.id
+          navigator.clipboard.writeText(ref_url);
+      }
+      });
+
+      
+    </script>
+    
+
+
+    
+    
+    
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer>
+  document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons({
+      attrs: { class: ['svg-icon'] }
+    });
+  });
+</script>
+
+    
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".obsidian-bases-views").forEach(function(container) {
+    var toggle = container.querySelector(".obsidian-bases-active-view");
+    var dropdown = container.querySelector(".obsidian-bases-dropdown");
+    var items = container.querySelectorAll(".obsidian-bases-dropdown-item");
+    var panels = container.querySelectorAll(".obsidian-bases-view-panel");
+    var nameEl = container.querySelector(".obsidian-bases-active-view-name");
+    var countEl = container.querySelector(".obsidian-bases-count-value");
+
+    if (!toggle || !dropdown) return;
+
+    // Toggle dropdown on click
+    toggle.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var open = dropdown.style.display !== "none";
+      dropdown.style.display = open ? "none" : "block";
+      toggle.setAttribute("aria-expanded", !open);
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener("click", function() {
+      dropdown.style.display = "none";
+      toggle.setAttribute("aria-expanded", "false");
+    });
+
+    // Switch view on item click
+    items.forEach(function(item) {
+      item.addEventListener("click", function(e) {
+        e.stopPropagation();
+        var idx = this.getAttribute("data-view-index");
+
+        // Update active states
+        items.forEach(function(el) { el.classList.remove("active"); });
+        this.classList.add("active");
+
+        // Switch panels
+        panels.forEach(function(p) { p.style.display = "none"; });
+        var target = container.querySelector('.obsidian-bases-view-panel[data-view-index="' + idx + '"]');
+        if (target) target.style.display = "block";
+
+        // Update toolbar button text and icon
+        var icon = this.querySelector(".obsidian-bases-view-icon");
+        var activeIcon = toggle.querySelector(".obsidian-bases-view-icon");
+        if (icon && activeIcon) activeIcon.replaceWith(icon.cloneNode(true));
+        if (nameEl) nameEl.textContent = this.textContent.trim();
+
+        // Update result count
+        if (countEl && target) {
+          var rows = target.querySelectorAll("tbody tr:not(.obsidian-base-group-row), .obsidian-base-card, .obsidian-base-list li");
+          countEl.textContent = rows.length;
+        }
+
+        // Close dropdown
+        dropdown.style.display = "none";
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  });
+
+  // Format date cells. The timestamps plugin formats .human-date spans with
+  // the garden's configured format when it's enabled; any left empty here
+  // get a locale format so date columns never render blank.
+  document.querySelectorAll(".obsidian-bases-views .human-date").forEach(function(el) {
+    if (el.textContent.trim() !== "") return;
+    var value = (el.getAttribute("data-date") || "").trim();
+    var dateOnly = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    // Date-only values are calendar days, not instants: build them in
+    // local time so the viewer's timezone can't shift the day
+    var date = dateOnly
+      ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+      : new Date(value);
+    if (isNaN(date.getTime())) {
+      el.textContent = value;
+      return;
+    }
+    var options = { year: "numeric", month: "short", day: "numeric" };
+    if (!dateOnly) {
+      options.hour = "numeric";
+      options.minute = "2-digit";
+    }
+    el.textContent = date.toLocaleString(undefined, options);
+  });
+
+  // Fill in dynamic date placeholders (today/now)
+  document.querySelectorAll(".bases-dynamic-date").forEach(function(el) {
+    var type = el.getAttribute("data-type");
+    var now = new Date();
+    if (type === "today") {
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      el.textContent = y + "-" + m + "-" + d;
+    } else if (type === "now") {
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      var h = String(now.getHours()).padStart(2, "0");
+      var min = String(now.getMinutes()).padStart(2, "0");
+      el.textContent = y + "-" + m + "-" + d + " " + h + ":" + min;
+    }
+  });
+});
+</script>
+
+    <style>
+  .excalidraw-svg .excalidraw-embedded-note-content {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    /* Same theming as the link preview tooltip, so the note content is
+       styled coherently with the rest of the site */
+    background: var(--background-primary);
+    color: var(--text-normal);
+    padding: 0.5em 1em;
+    font-size: 0.8em;
+    border: 1px solid var(--background-modifier-border, #e3e3e3);
+    border-radius: 4px;
+    box-sizing: border-box;
+    unicode-bidi: plaintext;
+  }
+</style>
+<script>
+  // Embedded notes inside Excalidraw drawings are published as same-origin
+  // iframes of the note's page. Like the link preview tooltip, extract just
+  // the note content from the loaded page and show that instead of the
+  // full framed page with all its UI.
+  window.addEventListener("load", function () {
+    document
+      .querySelectorAll("iframe.excalidraw-embedded-note")
+      .forEach(function (frame) {
+        function showNoteContent() {
+          var doc;
+          try {
+            doc = frame.contentDocument;
+          } catch (e) {
+            return;
+          }
+          if (!doc) return;
+
+          var content = doc.querySelector(".content");
+          if (!content) return;
+
+          var noteDiv = document.createElement("div");
+          noteDiv.className = "excalidraw-embedded-note-content";
+          noteDiv.innerHTML = content.innerHTML;
+          frame.parentNode.replaceChild(noteDiv, frame);
+        }
+
+        if (
+          frame.contentDocument &&
+          frame.contentDocument.readyState === "complete" &&
+          frame.contentDocument.querySelector(".content")
+        ) {
+          showNoteContent();
+        } else {
+          frame.addEventListener("load", showNoteContent);
+        }
+      });
+  });
+</script>
+
+  
+
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: only dark">
+  <head>
+    <title>week-03-video-ethnography</title>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<script type="importmap">
+{
+  "imports": {
+    "d3-force": "https://cdn.jsdelivr.net/npm/d3-force@3.0.0/+esm",
+    "d3-selection": "https://cdn.jsdelivr.net/npm/d3-selection@3.0.0/+esm",
+    "d3-zoom": "https://cdn.jsdelivr.net/npm/d3-zoom@3.0.0/+esm",
+    "d3-drag": "https://cdn.jsdelivr.net/npm/d3-drag@3.0.0/+esm"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+
+<script async type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true });
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js" integrity="sha512-hpZ5pDCF2bRCweL5WoA0/N1elet1KYL5mx3LP555Eg/0ZguaHawxNvEjF6O3rufAChs16HVNhEc6blF/rZoowQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-sv0slik/5O0JIPdLBCR2A3XDg/1U3WuDEheZfI/DI5n8Yqc3h5kjrnr46FGBNiUAJF7rE4LHKwQ/SoSLRKAxEA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script>
+    // Create callout icons
+    window.addEventListener("load", () => {
+        document.querySelectorAll(".callout").forEach((elem) => {
+            const icon = getComputedStyle(elem).getPropertyValue('--callout-icon');
+            const iconName = icon && icon.trim().replace(/^lucide-/, "");
+
+            if (iconName) {
+                const calloutTitle = elem.querySelector(".callout-title");
+
+                if (calloutTitle) {
+                    const calloutIconContainer = document.createElement("div");
+                    const calloutIcon = document.createElement("i");
+
+                    calloutIconContainer.appendChild(calloutIcon);
+                    calloutIcon.setAttribute("data-lucide", iconName);
+                    calloutIconContainer.setAttribute("class", "callout-icon");
+                    calloutTitle.insertBefore(calloutIconContainer, calloutTitle.firstChild);
+                }
+            }
+        });
+
+        lucide.createIcons();
+
+        // Collapse callouts
+        Array.from(document.querySelectorAll(".callout.is-collapsible")).forEach((elem) => {
+            elem.querySelector('.callout-title').addEventListener("click", (event) => {
+                if (elem.classList.contains("is-collapsed")) {
+                    elem.classList.remove("is-collapsed");
+                } else {
+                    elem.classList.add("is-collapsed");
+                }
+            });
+        });
+    });
+</script>
+
+
+<script defer src="https://fastly.jsdelivr.net/npm/@alpinejs/persist@3.11.1/dist/cdn.min.js"></script>
+<script defer src="https://fastly.jsdelivr.net/npm/alpinejs@3.11.1/dist/cdn.min.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism-okaidia.min.css" integrity="sha512-mIs9kKbaw6JZFfSuo+MovjU+Ntggfoj8RwAmJbVXQ5mkAX5LlgETQEweFPI18humSPHymTb5iikEOKWF7I8ncQ==" crossorigin="anonymous" referrerpolicy="no-referrer" async>
+<script src="https://fastly.jsdelivr.net/npm/whatwg-fetch@3.6.2/dist/fetch.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" async></script>
+    <link href="/styles/obsidian-base.css" rel="stylesheet">
+    <link href="/styles/_theme.d92311c2.css" rel="stylesheet">
+
+<link href="/styles/digital-garden-base.css" rel="stylesheet">
+
+<link href="/styles/custom-style.css" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+
+
+
+
+<style></style>
+
+    
+    
+    
+    
+  </head>
+  <body class="theme-dark markdown-preview-view markdown-rendered markdown-preview-section no-filetree has-navbar ">
+    
+
+    
+    
+    
+  
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" style="text-decoration: none;">
+                
+                    <h1 style="margin: 15px !important;">Digital Garden</h1>
+                
+            </a>
+        </div>
+        <div class="navbar-actions">
+            
+
+            
+<button type="button" class="page-panel-toggle" aria-controls="page-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+    <i data-lucide="panel-right"></i>
+</button>
+
+        </div>
+    </nav>
+    
+
+
+
+    <main class="content cm-s-obsidian print ">
+      <header>
+        
+        <div class="header-meta">
+          
+        </div>
+      
+      
+      
+      
+      </header>
+      
+      
+      
+      
+      <h1 id="video-ethnography" tabindex="-1">Video Ethnography</h1>
+<p>Priscilla Ferreira - Originally from Brazil, runs a studio in Paris</p>
+<p>ethnography = &quot;ethno&quot; (people, culture, community) + &quot;graphy&quot; (field of study)<br>
+anthropology =</p>
+<ul>
+<li>images/video as a medium to understand people and looking at it as data</li>
+<li>a way that images and video reveal some things that</li>
+</ul>
+<p>eg: standing at the same place, observing how people are parking their cars, or how children are entering the school building/campus and identify challenges</p>
+<blockquote>
+<p>context is part of the research / process</p>
+</blockquote>
+<p><strong>why use this method?</strong></p>
+<ul>
+<li>people don't observe themselves, they just do</li>
+<li>notice routines, repeating patterns</li>
+<li>notice challenges, points of frictions</li>
+<li>notice the workarounds that people have come up with themselves (hacks)</li>
+<li>notice interactions</li>
+<li>notice the space/context in which this is happening</li>
+</ul>
+<p>You can use this method/tool of video making and photography for</p>
+<ul>
+<li>observing to see behaviour (before design)</li>
+<li>to document, to show the process</li>
+<li>to show it as evidence to provide proof</li>
+<li>to paint a picture of the context/background</li>
+<li>to get an idea of a person/in depth and their behaviour and understanding i.e. who I am designing for</li>
+<li>to get an idea of (post prototype) how they are using the prototype to get feedback and observe</li>
+<li>using video edit to communicate prototype as well (hacky) or animate + stop animation</li>
+<li>wizard of oz technique (for netflix using gestures)</li>
+<li>finally for storytelling and communication</li>
+</ul>
+<p>Video or documenting can be of various detail</p>
+<ul>
+<li>documentary: showing as is</li>
+<li>sensory: focusing on how the audience &quot;feels&quot;</li>
+<li>participatory:</li>
+</ul>
+<h3 id="activity" tabindex="-1">Activity</h3>
+<p>played around with the camera</p>
+<ul>
+<li>light</li>
+<li>shutter speed vs aperture vs motion vs ISO vs white-balance</li>
+<li>light painting (shutter speed stuff)</li>
+<li>story telling / narrative</li>
+</ul>
+<p>played around with video making</p>
+<ul>
+<li>different angles of the shot</li>
+<li>zoom-in/zoom-out</li>
+<li>panning the subject, out of focus and in focus</li>
+<li>perspective shots (far-away, close-up)</li>
+<li>wide angle, medium angle, narrow angle</li>
+</ul>
+<hr>
+<h2 id="day-02" tabindex="-1">Day 02</h2>
+<h3 id="observe" tabindex="-1">Observe</h3>
+<ul>
+<li>pick a spot, observe and document</li>
+<li>are people interacting with each other? what are people doing there?</li>
+<li>identify repetitions</li>
+<li>identify workarounds in interactions</li>
+<li>describe what you notice, one-thing that was outstanding</li>
+<li>do you spot anything interesting?</li>
+<li></li>
+</ul>
+<p>bus stop and central station?</p>
+<h3 id="brief-of-the-week" tabindex="-1">Brief of the week</h3>
+<p>focus on artisnal work<br>
+participatory + sensory<br>
+1 - 1:30 long video (exploration)<br>
+focus on the person + env around them (working): goal: ...</p>
+<ul>
+<li>ceremic artist,</li>
+</ul>
+<p><strong>TODO</strong></p>
+<ol>
+<li>build a guide (themes of exploration)</li>
+<li>perform</li>
+<li></li>
+</ol>
+<p><strong>Tips while observing</strong></p>
+<ul>
+<li>don't focus on the solution while observing</li>
+<li>focus on some of the details smaller ones</li>
+<li>also focus on the sensory experiences that give an idea about the space/place</li>
+</ul>
+<p><strong>Theme to observe from that place is</strong></p>
+<ol>
+<li>who they are</li>
+<li>what they do</li>
+<li>their relationship to the place</li>
+<li>what matters in their work</li>
+<li>a memory or meaning connected to the space</li>
+</ol>
+<h3 id="tool-adobe-premiere-pro" tabindex="-1">Tool - Adobe Premiere pro</h3>
+<ul>
+<li>storyboarding</li>
+<li></li>
+</ul>
+<hr>
+<h2 id="day-03" tabindex="-1">Day 03</h2>
+<p><strong>Overview of the brief</strong></p>
+<p><strong>Participant Name</strong><br>
+Riddhi Dehdia</p>
+<p><strong>Profile</strong><br>
+Riddhi is a full time UX designer professionally and is a hobby potter who works at ... pottery studio. She likes to spend time outside of work doing pottery.</p>
+<p><strong>Schedule</strong><br>
+20 mins to 30 mins to talk to them.</p>
+<p><strong>Prompts</strong></p>
+<ol>
+<li>Tell me about yourself and this studio? and tell me about the studio, how you found it (Objective: to know about the person and the studio)</li>
+<li>what's something you particulary enjoy about pottery making? and why? (Objective: to know why they do pottery)</li>
+<li>can you show me around the studio's physical space? (Objective: to know how they use the space to do pottery)</li>
+<li>Anything particulary memorable about an artefact you made? perhaps, making a gift or anything like that? (Objective: diving deeper to understand more about them + pottery)</li>
+</ol>
+<p><strong>Things I need out of the interview</strong></p>
+<ul>
+<li>✅ first person shot of them telling about themselves</li>
+<li>✅ how people interact with eachother, with the spaces</li>
+<li>✅ 1 picture + shot of person interacting with the material, clay/pot</li>
+<li>1 picture of the person (focus on their bust) with a background as the studio. medium depth-of-field (bg not too blurry)</li>
+<li>✅ 1 long shot of the space / overview</li>
+<li>✅ 1 zoomed-in / close-up shot of one working on pottery</li>
+<li>✅ 1 picture of the shelves of the space showing a bunch of work</li>
+<li>record the sounds of people making potterry / glazing / mud / rotating wheel</li>
+<li>✅ sounds of pottery making (everything in the studio)</li>
+</ul>
+<h3 id="notes-from-audio-recording-verbatim" tabindex="-1">Notes from audio recording (verbatim)</h3>
+<blockquote>
+<p>01-audio-intro<br>
+<em>tell me about yourself and the studio</em></p>
+</blockquote>
+<ul>
+<li>⭐️ Designer by day</li>
+<li>⭐️ wanted to do something apart from digital, liked to do things with my hands</li>
+<li>⭐️ wanted to get into hobby away from the screen</li>
+<li>⭐️ when moved to Bangalore, took pottery class to socialise and then pick it back up during weekends</li>
+<li>⭐️ it's called GOAK ceramics. it's run by Gauri who is also my teacher &lt;video-eq: show the entrance, show the board/entrance door etc.&gt;</li>
+<li>⭐️ when not teaching, it's a community studio to do own practice &lt;video-eq: &gt;</li>
+</ul>
+<p>crop = 01:45 - 02:45 (remove)</p>
+<p><em>what do you enjoy about pottery making?</em></p>
+<ul>
+<li>the thing I like is more work you put in the more results you get</li>
+<li>enjoy that I is there's no 1 way to make a pot or make a cup &lt;video-eq: show different types of cups or pots&gt;</li>
+<li>example of bubble plate took me 10 tries. cracked and broke 1st 5 things &lt;video-eq: show bubble plate, show crumbled pieces&gt;</li>
+<li>lots of things can go wrong, teaches you a lot of patience</li>
+</ul>
+<p><em>things that you/friends have made show-them</em></p>
+<p>MY TAKE: almost shows steps and process of the summary of how she went about doing it (can be part of the process)</p>
+<ul>
+<li>⭐️ some things I have made now &lt;video-eq: &gt;</li>
+<li>how it would look glaze fired and how it would look not glaze fired</li>
+<li>these are also my pieces and waiting to be glazed and 2nd firing</li>
+<li>things that are delicate are stuff that I have just thrown, that's why I came to trim the almost dry pieces</li>
+<li>⭐️ trimming is process of removing excess clay &lt;video-eq: show trimming close up&gt;</li>
+<li>⭐️ after which it has to slow dry for a week</li>
+<li>then goes into 1st firing which is brisk firing &lt;video-eq: show kiln&gt;</li>
+<li>these are some of the pieces that are brisk fired and then you sand them before firing again</li>
+</ul>
+<p><em>any inspiration behind these designs?</em></p>
+<ul>
+<li>i love going to cubbon park during the weekend</li>
+<li>the shape is like a flower and also the leaf &amp; colours of green</li>
+</ul>
+<blockquote>
+<p>02-audio-process<br>
+<em>walk through the process</em></p>
+</blockquote>
+<p>MY TAKE: a lot of this was detailed about process, might not need in the video</p>
+<ul>
+<li>starts from the sandalwood clay, brown variety &lt;video-eq: show clay bags + cans&gt;</li>
+<li>removing air pockets &lt;video-eq: show hitting the clay, whatsapp&gt;</li>
+<li>advantages of wedging, removes air pockets,</li>
+</ul>
+<blockquote>
+<p>03-audio-anecdote-memory</p>
+</blockquote>
+<ul>
+<li>⭐️ sometime just to hangout with the community studio</li>
+<li>⭐️ others teach you tips &amp; tricks from seniors/sharing knowledge etc.</li>
+<li>this feels like a 3rd space</li>
+<li>something that I made for someone (coffee drippers)</li>
+<li>a good space for making anything I want + gifts</li>
+</ul>
+<p><em>break stuff?</em></p>
+<ul>
+<li>broken stuff all the time</li>
+<li>6 bubble plates, to make only 5 (1 extra)</li>
+<li>teaches you patience</li>
+</ul>
+<blockquote>
+<p>04-audio-trimming-tools</p>
+</blockquote>
+<p>MY TAKE: also touches about the process a lot</p>
+<ul>
+<li>these are the trimming tools</li>
+<li>then you brisk fire it if sandal wood clay</li>
+<li>brisk firing happens in this kiln over here. electric kiln</li>
+<li>then sand it over again</li>
+<li>... these are currently stage of bone dry</li>
+<li></li>
+</ul>
+<h3 id="output-final-version" tabindex="-1">Output final version</h3>
+<p>Chapter 01 - arriving at the studio<br>
+Chapter 02 - intro about Riddhi<br>
+Chapter 03 - what inspires her to do pottery<br>
+Chapter 04 - a little about the process (briefly)<br>
+Chapter 05 - memory + anecdote (metaphor or literal)<br>
+Chapter 06 - stock footage space + close</p>
+<hr>
+<h2 id="reflection-on-the-final-exercise" tabindex="-1">Reflection on the final exercise</h2>
+<ul>
+<li>
+<p>know your tools better (focusing / ISO / settings etc.)</p>
+</li>
+<li>
+<p>follow some basic shooting principles landscape vs portrait or using a tri-pod stand and take time to focus on subject</p>
+</li>
+<li>
+<p>find better angles and use light appropriately</p>
+</li>
+<li>
+<p>have someone with you to help/note-take and the other moderate the session</p>
+</li>
+<li>
+<p>🚨 i was shooting and asking some impromptu questions on the fly (outside of the script), got hard categorise them and spoilt the narrative maybe</p>
+</li>
+<li>
+<p>🚨 i kept the audio recording on but broke the video - damn editing is going to be pain in the arse</p>
+</li>
+<li>
+<p>my video became more about the space than the &quot;person&quot;</p>
+</li>
+<li>
+<p>💡 focus on some of the personality traits of the person, their quirks, behaviours - these might help oncover nuances later in the design process</p>
+</li>
+<li>
+<p>💡 keep in mind the background noise when shooting</p>
+</li>
+</ul>
+<hr>
+<h2 id="references" tabindex="-1">References</h2>
+<ul>
+<li>Thougtless Acts by Jane Fulton Suri</li>
+<li>Case study of zerox parc (video)</li>
+<li>case study of keller (IDEO) about redesigning kids toothbursh for oral-b (video)</li>
+<li>XeroxPARC research about parking systems (video)</li>
+<li>Lance Oppenheiem: some kind of heaven (documentary)</li>
+<li>Harvard's sensory ethnography lab</li>
+<li>Martin Parr - documentary photography of everyday life<br>
+=&gt; how can you transform something mundane into something evocative</li>
+<li>Susan Meiselas - documentary photography about conflicts,</li>
+<li>Vivian Maier - street photography of everyday life</li>
+<li>Ernest Haast</li>
+<li>Ellen Isaacs - Xerox Parc research: <a href="https://www.youtube.com/watch?v=nV0jY5VgymIx" target="_blank" class="external-link">https://www.youtube.com/watch?v=nV0jY5VgymIx</a></li>
+<li>Mule design studio</li>
+</ul>
+<h2 id="my-notes-ideas-tod-os" tabindex="-1">My Notes / Ideas / TODOs</h2>
+<ul>
+<li>what workarounds are people using and what do they reveal?</li>
+</ul>
+<p>I think this is more about observations and documenting those observations, through media</p>
+<p>In many ways, bengawalk does ethnographic research of how a space is being utilised. Hacks and workarounds that people have come up with reveal their behaviours and intentions.</p>
+<p>How can I creatively document human behaviours by observing them and these hacks about how people use them?</p>
+<p>When I say, I really feel the necessary to cover the lack of access to things, I asked claude to design me a curriculum and that was the starting point for me to read more about ethnographic research. Of course, the seed was planted by CIID's tutor.</p>
+<p>I read about Clifford Geertz’s idea: describe the meaning behind actions, not just the actions. This is a deeper way of noting observations. His core concepts talk about the involvement of culture driving the goals of the actions that people do. &quot;Deep Play: Notes on the Balinese Cockfight,&quot; Geertz showed how a cockfight is not just a game or a gamble, it is a dramatic map of Balinese status, masculinity, and social hierarchy. This reminded me of my expreience at Masai Mara, meeting the mara tribe people - where the men jumped high (here's me jumping with them) - the one who jumps high. Clifford also talks about symbolic anthropolgy, actions like rituals, games</p>
+<p>this also reminded me of Shobhan's work on designing rituals: <a href="https://setwrite.in/teaching/202307-anant-rituals.html" target="_blank" class="external-link">https://setwrite.in/teaching/202307-anant-rituals.html</a> - althgough he focuses more on how to design rituals; after observing and breaking down existing ones; to design new ones for a better future.</p>
+<p>I also came across behaviour mapping documentary - social life in urban spaces <a href="https://www.youtube.com/watch?v=5QkJkT3M-Us" target="_blank" class="external-link">https://www.youtube.com/watch?v=5QkJkT3M-Us</a> - of how observing natural order of spaces. Sociologist William H. &quot;Holly&quot; Whyte’s street-life studies revolutionized urban design by proving that public spaces succeed or fail based on human behavior rather than abstract aesthetics. Researchers used their observation tools to track pedestrian movement, sitting habits, lunch patterns and using hand-held counters and hidden cameras to observe these patterns</p>
+<p>this came to mind: <a href="https://opencity.in/bengaluru-walkability-datajam-december-2023/" target="_blank" class="external-link">https://opencity.in/bengaluru-walkability-datajam-december-2023/</a> - a truly imapctful exercise of behaviour mapping for assessing walk-ability in areas of Bengaluru (bengawalk 👏)</p>
+<hr>
+<h1 id="summary" tabindex="-1">Summary</h1>
+<p><strong>In a nutshell:</strong> Ethnography means paying attention to people in their context. Video and photos are both a way of seeing and a form of data.</p>
+<h2 id="why-use-video" tabindex="-1">Why use video</h2>
+<ul>
+<li>People don't observe themselves, they just do. Look for <strong>routines, friction, workarounds, interactions and context</strong>.</li>
+<li>It helps at every stage: observing before design, documenting the process, giving evidence, testing prototypes, faking interactions (Wizard of Oz) and storytelling.</li>
+<li><strong>Modes:</strong> documentary (as it is), sensory (how the audience feels) and participatory.</li>
+</ul>
+<h2 id="observing-well" tabindex="-1">Observing well</h2>
+<ul>
+<li>Don't think about solutions while observing.</li>
+<li>Notice small details and the sensory experience of the place.</li>
+<li><strong>Themes to explore:</strong> who they are, what they do, their relationship to the place, what matters in their work, and a memory tied to the space.</li>
+</ul>
+<h2 id="craft" tabindex="-1">Craft</h2>
+<ul>
+<li><strong>Camera:</strong> light, shutter speed, aperture, ISO, white balance, light painting.</li>
+<li><strong>Video:</strong> angles, zoom, panning, focus, and wide/medium/close shots.</li>
+<li><strong>Editing:</strong> Adobe Premiere Pro and storyboarding.</li>
+</ul>
+<h2 id="project-riddhi-designer-by-day-and-potter-by-hobby" tabindex="-1">Project: Riddhi, designer by day and potter by hobby</h2>
+<ul>
+<li><strong>Prepared:</strong> prompts with an objective behind each one, plus a shot list.</li>
+<li><strong>What came through:</strong> working with the hands away from screens, patience through failure (a bubble plate took about 10 tries), no single right way to make a pot, and the studio as a community and &quot;third space&quot;.</li>
+<li><strong>Story:</strong> arriving → intro → inspiration → process → memory → close.</li>
+</ul>
+<h2 id="what-i-d-do-differently" tabindex="-1">What I'd do differently</h2>
+<ul>
+<li>Know the tools better: focus, ISO, tripod, orientation, angles and light.</li>
+<li>Work in pairs, with one person moderating and one taking notes.</li>
+<li>Be careful with impromptu questions; they were hard to categorise and may have hurt the narrative.</li>
+<li>Plan sound and video together. Continuous audio with broken video makes editing painful, and background noise matters.</li>
+<li>Stay with the person. The video became more about the space, while quirks and personality reveal useful nuance.</li>
+</ul>
+<h2 id="ideas-that-stuck" tabindex="-1">Ideas that stuck</h2>
+<ul>
+<li><strong>Geertz:</strong> describe the <em>meaning</em> behind actions, not only the actions (Balinese cockfight; it reminded me of the Maasai Mara jumping).</li>
+<li><strong>William H. Whyte:</strong> public spaces succeed or fail on how people behave, not on abstract aesthetics.</li>
+<li><strong>Closer to home:</strong> Bengawalk and Bengaluru walkability mapping, and Shobhan's work on designing rituals.</li>
+<li><strong>Question to keep:</strong> what workarounds are people using, and what do they reveal?</li>
+</ul>
+<h2 id="loose-ends" tabindex="-1">Loose ends</h2>
+<ul>
+<li>The definitions of anthropology and the &quot;participatory&quot; mode are blank.</li>
+<li>The &quot;brisk firing&quot; in the interview notes is probably <em>bisque</em> firing.</li>
+<li>The Ellen Isaacs YouTube link looks mistyped (one character too long).</li>
+</ul>
+
+      
+      
+      
+      
+    </main>
+
+    
+    
+<div class="floating-actions floating-bottom-right">
+    <button type="button" class="page-panel-toggle page-panel-fab" aria-controls="page-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+        <i data-lucide="panel-right"></i>
+    </button>
+    
+</div>
+
+
+        <script>
+      if (window.location.hash) {
+        document.getElementById(window.location.hash.slice(1)).classList.add('referred');
+      }
+      window.addEventListener('hashchange', (evt) => {
+        const oldParts = evt.oldURL.split("#");
+        if (oldParts[1]) {
+          document.getElementById(oldParts[1]).classList.remove('referred');
+        }
+        const newParts = evt.newURL.split("#");
+        if (newParts[1]) {
+          document.getElementById(newParts[1]).classList.add('referred');
+        }
+      }, false);
+      const url_parts = window.location.href.split("#")
+      const url = url_parts[0];
+      const referrence = url_parts[1];
+      document.querySelectorAll(".cm-s-obsidian > *[id]").forEach(function (el) {
+        el.ondblclick = function(evt) {
+          const ref_url = url + '#' + evt.target.id
+          navigator.clipboard.writeText(ref_url);
+      }
+      });
+
+      
+    </script>
+    
+
+
+    
+    
+    
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer>
+  document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons({
+      attrs: { class: ['svg-icon'] }
+    });
+  });
+</script>
+
+    
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".obsidian-bases-views").forEach(function(container) {
+    var toggle = container.querySelector(".obsidian-bases-active-view");
+    var dropdown = container.querySelector(".obsidian-bases-dropdown");
+    var items = container.querySelectorAll(".obsidian-bases-dropdown-item");
+    var panels = container.querySelectorAll(".obsidian-bases-view-panel");
+    var nameEl = container.querySelector(".obsidian-bases-active-view-name");
+    var countEl = container.querySelector(".obsidian-bases-count-value");
+
+    if (!toggle || !dropdown) return;
+
+    // Toggle dropdown on click
+    toggle.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var open = dropdown.style.display !== "none";
+      dropdown.style.display = open ? "none" : "block";
+      toggle.setAttribute("aria-expanded", !open);
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener("click", function() {
+      dropdown.style.display = "none";
+      toggle.setAttribute("aria-expanded", "false");
+    });
+
+    // Switch view on item click
+    items.forEach(function(item) {
+      item.addEventListener("click", function(e) {
+        e.stopPropagation();
+        var idx = this.getAttribute("data-view-index");
+
+        // Update active states
+        items.forEach(function(el) { el.classList.remove("active"); });
+        this.classList.add("active");
+
+        // Switch panels
+        panels.forEach(function(p) { p.style.display = "none"; });
+        var target = container.querySelector('.obsidian-bases-view-panel[data-view-index="' + idx + '"]');
+        if (target) target.style.display = "block";
+
+        // Update toolbar button text and icon
+        var icon = this.querySelector(".obsidian-bases-view-icon");
+        var activeIcon = toggle.querySelector(".obsidian-bases-view-icon");
+        if (icon && activeIcon) activeIcon.replaceWith(icon.cloneNode(true));
+        if (nameEl) nameEl.textContent = this.textContent.trim();
+
+        // Update result count
+        if (countEl && target) {
+          var rows = target.querySelectorAll("tbody tr:not(.obsidian-base-group-row), .obsidian-base-card, .obsidian-base-list li");
+          countEl.textContent = rows.length;
+        }
+
+        // Close dropdown
+        dropdown.style.display = "none";
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  });
+
+  // Format date cells. The timestamps plugin formats .human-date spans with
+  // the garden's configured format when it's enabled; any left empty here
+  // get a locale format so date columns never render blank.
+  document.querySelectorAll(".obsidian-bases-views .human-date").forEach(function(el) {
+    if (el.textContent.trim() !== "") return;
+    var value = (el.getAttribute("data-date") || "").trim();
+    var dateOnly = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    // Date-only values are calendar days, not instants: build them in
+    // local time so the viewer's timezone can't shift the day
+    var date = dateOnly
+      ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+      : new Date(value);
+    if (isNaN(date.getTime())) {
+      el.textContent = value;
+      return;
+    }
+    var options = { year: "numeric", month: "short", day: "numeric" };
+    if (!dateOnly) {
+      options.hour = "numeric";
+      options.minute = "2-digit";
+    }
+    el.textContent = date.toLocaleString(undefined, options);
+  });
+
+  // Fill in dynamic date placeholders (today/now)
+  document.querySelectorAll(".bases-dynamic-date").forEach(function(el) {
+    var type = el.getAttribute("data-type");
+    var now = new Date();
+    if (type === "today") {
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      el.textContent = y + "-" + m + "-" + d;
+    } else if (type === "now") {
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      var h = String(now.getHours()).padStart(2, "0");
+      var min = String(now.getMinutes()).padStart(2, "0");
+      el.textContent = y + "-" + m + "-" + d + " " + h + ":" + min;
+    }
+  });
+});
+</script>
+
+    <style>
+  .excalidraw-svg .excalidraw-embedded-note-content {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    /* Same theming as the link preview tooltip, so the note content is
+       styled coherently with the rest of the site */
+    background: var(--background-primary);
+    color: var(--text-normal);
+    padding: 0.5em 1em;
+    font-size: 0.8em;
+    border: 1px solid var(--background-modifier-border, #e3e3e3);
+    border-radius: 4px;
+    box-sizing: border-box;
+    unicode-bidi: plaintext;
+  }
+</style>
+<script>
+  // Embedded notes inside Excalidraw drawings are published as same-origin
+  // iframes of the note's page. Like the link preview tooltip, extract just
+  // the note content from the loaded page and show that instead of the
+  // full framed page with all its UI.
+  window.addEventListener("load", function () {
+    document
+      .querySelectorAll("iframe.excalidraw-embedded-note")
+      .forEach(function (frame) {
+        function showNoteContent() {
+          var doc;
+          try {
+            doc = frame.contentDocument;
+          } catch (e) {
+            return;
+          }
+          if (!doc) return;
+
+          var content = doc.querySelector(".content");
+          if (!content) return;
+
+          var noteDiv = document.createElement("div");
+          noteDiv.className = "excalidraw-embedded-note-content";
+          noteDiv.innerHTML = content.innerHTML;
+          frame.parentNode.replaceChild(noteDiv, frame);
+        }
+
+        if (
+          frame.contentDocument &&
+          frame.contentDocument.readyState === "complete" &&
+          frame.contentDocument.querySelector(".content")
+        ) {
+          showNoteContent();
+        } else {
+          frame.addEventListener("load", showNoteContent);
+        }
+      });
+  });
+</script>
+
+  </body>
+</html>

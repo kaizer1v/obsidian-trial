@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: only dark">
+  <head>
+    <title>week-01-team-building</title>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<script type="importmap">
+{
+  "imports": {
+    "d3-force": "https://cdn.jsdelivr.net/npm/d3-force@3.0.0/+esm",
+    "d3-selection": "https://cdn.jsdelivr.net/npm/d3-selection@3.0.0/+esm",
+    "d3-zoom": "https://cdn.jsdelivr.net/npm/d3-zoom@3.0.0/+esm",
+    "d3-drag": "https://cdn.jsdelivr.net/npm/d3-drag@3.0.0/+esm"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+
+<script async type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true });
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js" integrity="sha512-hpZ5pDCF2bRCweL5WoA0/N1elet1KYL5mx3LP555Eg/0ZguaHawxNvEjF6O3rufAChs16HVNhEc6blF/rZoowQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-sv0slik/5O0JIPdLBCR2A3XDg/1U3WuDEheZfI/DI5n8Yqc3h5kjrnr46FGBNiUAJF7rE4LHKwQ/SoSLRKAxEA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script>
+    // Create callout icons
+    window.addEventListener("load", () => {
+        document.querySelectorAll(".callout").forEach((elem) => {
+            const icon = getComputedStyle(elem).getPropertyValue('--callout-icon');
+            const iconName = icon && icon.trim().replace(/^lucide-/, "");
+
+            if (iconName) {
+                const calloutTitle = elem.querySelector(".callout-title");
+
+                if (calloutTitle) {
+                    const calloutIconContainer = document.createElement("div");
+                    const calloutIcon = document.createElement("i");
+
+                    calloutIconContainer.appendChild(calloutIcon);
+                    calloutIcon.setAttribute("data-lucide", iconName);
+                    calloutIconContainer.setAttribute("class", "callout-icon");
+                    calloutTitle.insertBefore(calloutIconContainer, calloutTitle.firstChild);
+                }
+            }
+        });
+
+        lucide.createIcons();
+
+        // Collapse callouts
+        Array.from(document.querySelectorAll(".callout.is-collapsible")).forEach((elem) => {
+            elem.querySelector('.callout-title').addEventListener("click", (event) => {
+                if (elem.classList.contains("is-collapsed")) {
+                    elem.classList.remove("is-collapsed");
+                } else {
+                    elem.classList.add("is-collapsed");
+                }
+            });
+        });
+    });
+</script>
+
+
+<script defer src="https://fastly.jsdelivr.net/npm/@alpinejs/persist@3.11.1/dist/cdn.min.js"></script>
+<script defer src="https://fastly.jsdelivr.net/npm/alpinejs@3.11.1/dist/cdn.min.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism-okaidia.min.css" integrity="sha512-mIs9kKbaw6JZFfSuo+MovjU+Ntggfoj8RwAmJbVXQ5mkAX5LlgETQEweFPI18humSPHymTb5iikEOKWF7I8ncQ==" crossorigin="anonymous" referrerpolicy="no-referrer" async>
+<script src="https://fastly.jsdelivr.net/npm/whatwg-fetch@3.6.2/dist/fetch.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" async></script>
+    <link href="/styles/obsidian-base.css" rel="stylesheet">
+    <link href="/styles/_theme.d92311c2.css" rel="stylesheet">
+
+<link href="/styles/digital-garden-base.css" rel="stylesheet">
+
+<link href="/styles/custom-style.css" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+
+
+
+
+<style></style>
+
+    
+    
+    
+    
+  </head>
+  <body class="theme-dark markdown-preview-view markdown-rendered markdown-preview-section no-filetree has-navbar ">
+    
+
+    
+    
+    
+  
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" style="text-decoration: none;">
+                
+                    <h1 style="margin: 15px !important;">Digital Garden</h1>
+                
+            </a>
+        </div>
+        <div class="navbar-actions">
+            
+
+            
+<button type="button" class="page-panel-toggle" aria-controls="page-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+    <i data-lucide="panel-right"></i>
+</button>
+
+        </div>
+    </nav>
+    
+
+
+
+    <main class="content cm-s-obsidian print ">
+      <header>
+        
+        <div class="header-meta">
+          
+        </div>
+      
+      
+      
+      
+      </header>
+      
+      
+      
+      
+      <h1 id="week-01" tabindex="-1">Week 01</h1>
+<h2 id="day-01" tabindex="-1">Day 01</h2>
+<p><strong>Thoughts before I begin</strong><br>
+The disappointing thing about joining is - I am joining remotely. Thanks to the Italian consulate and the grumpy interviewer who rejected my visa. Regardless, I do start CIID remotely - from Bangalore, from my own room, my own desk, yet preparing to re-apply for my visa.</p>
+<p>Momo Miyazaki is our tutor for this week who has planned introduction and ice breaker games.</p>
+<p><strong>Introductions</strong></p>
+<ul>
+<li>Michael: cycling</li>
+<li>Davide: host at CIID, mountain climber, cycling, coffee lover</li>
+<li>Fabio Sergio: staff, Roche</li>
+<li>Dennis Paul: lecturer</li>
+<li>Matteo Signorini: CIID partner projects</li>
+<li>...? someone from Albania</li>
+<li>Line: Denmark,</li>
+<li>Momo: Portland Oregon,</li>
+<li>Paola: Gigi's assitance (staff)</li>
+<li>Rocco:</li>
+</ul>
+<p>campagnolo</p>
+<p>proseco (2) + campari (3) + soda water/sparkling (1) + lime/ice finisher</p>
+<hr>
+<h2 id="day-02-foundations-of-team-work" tabindex="-1">Day 02 - Foundations of team work</h2>
+<p><a href="mailto:momomiyazaki.design@gmail.com" target="_blank" class="external-link">momomiyazaki.design@gmail.com</a></p>
+<ul>
+<li>jewelry -&gt; product design -&gt; CIID -&gt;</li>
+<li>Holocaust memorial (from IDEO) -&gt; NASA (mission critical systems) -&gt; civictech work + textile archive art installation</li>
+<li></li>
+</ul>
+<p>Icebreakers are really good. talk to one person, for 3 - 4 mins, and know</p>
+<ol>
+<li>where they are from</li>
+<li>what's their background and how they reached here</li>
+<li>what's their hobbies, stuff that they like</li>
+<li>find something common b/w you and them</li>
+</ol>
+<p><strong>Guglielmo</strong></p>
+<ul>
+<li>Milan / Venice (31)</li>
+<li>high school -&gt; Industrial Design England (Bournemouth) -&gt; 3D artist (software) -&gt; architectural visualisation.</li>
+<li>hobby = VJ</li>
+<li>why CIID = merge +<br>
+*common = visualisation / visual programming + python + technical + visualising</li>
+</ul>
+<p><strong>Team building</strong></p>
+<ul>
+<li>we, as a team is the foundation of the work we are about to embark no at CIID</li>
+<li>we learn from each other</li>
+<li>we function as a group, as a team</li>
+<li>we make learning and collaboration fun</li>
+<li>we support eachother, technically and emotionally</li>
+<li>we celebrate together</li>
+</ul>
+<hr>
+<h3 id="tools-for-successful-teams" tabindex="-1">Tools for successful teams</h3>
+<p><strong>Museum walk</strong></p>
+<ul>
+<li>we gathered objects and categorised it in a way that would be exhibited in a museum</li>
+</ul>
+<p><strong>culture of scale</strong><br>
+we scaled ourselves based on a set of 20 questions.</p>
+<ul>
+<li>the culture map - erin meyer</li>
+<li>how to measure culture of an org/team? the authoer says it's multi dimensional<br>
+we learnt when people prefer to work vs who likes to work in silos vs teams</li>
+</ul>
+<p><strong>Forming - Storming - Norming - Performing</strong></p>
+<p>Bruce tuckman (1960s framework)</p>
+<p>a good exercise to profile each other</p>
+<ol>
+<li><strong>Forming</strong> - meet/greet &amp; getting into sync with eachother</li>
+</ol>
+<ul>
+<li>what does success look like?</li>
+<li>what are hopes / fears?</li>
+<li>how do we share responsibilities?<br>
+= strengths &amp; growth areas<br>
+= learning goals</li>
+<li>when and how do we want to work together? how can we collaborate</li>
+<li>milestones? check-ins?</li>
+<li>when and how to share feedback?</li>
+</ul>
+<ol start="2">
+<li>
+<p><strong>Storming</strong> - the ugly part of conflicts/disagreements</p>
+</li>
+<li>
+<p>Norming - conscious about other's needs and our needs. achieve trust (usually post conflict)</p>
+</li>
+<li>
+<p>Performing - Back into rhythm</p>
+</li>
+</ol>
+<ul>
+<li>similar to doing retros</li>
+<li>read about team-work frameworks</li>
+</ul>
+<p><strong>Game on</strong><br>
+Design a game</p>
+<ol>
+<li>should be played within 5 mins</li>
+<li>definitive winner/loser</li>
+<li>...</li>
+</ol>
+<hr>
+<h2 id="day-03-ideation" tabindex="-1">Day 03 - Ideation</h2>
+<p><strong>Brainstorming</strong></p>
+<p>❌ HMW design a new coffee cup for CIID? vs<br>
+✅ HMW design a new coffee experience at CIID?</p>
+<ol>
+<li>intentionally crafted question</li>
+<li>insipration</li>
+<li>safe space for storming</li>
+<li>facilitation<br>
+=&gt; using a team contract to have the ideas contained within a scope<br>
+=&gt; its good to define a success metric (as on a team contract)<br>
+=&gt;</li>
+</ol>
+<p>One of the method is</p>
+<p><strong>Crazy Eights</strong><br>
+Within 8 mins, get 8 ideas</p>
+<p><strong>Round Robin</strong><br>
+Additive brainstorming : 1 person puts the idea -&gt; passed to 2nd one who adds something mroe -&gt; passed to 3rd who adds more</p>
+<p><strong>Brainstorm Improv</strong><br>
+Discuss to come up with new ideas</p>
+<h3 id="rules-of-brainstorming" tabindex="-1">Rules of brainstorming</h3>
+<ol>
+<li>be as visual as possible (this is almost like prototyping)</li>
+<li>go for quantity (this is really important to go bredth instead of depth)</li>
+<li>stay focused on the topic / define the success factors maybe / contract is good to have (make it while we are brainstorming maybe)</li>
+</ol>
+<h3 id="project-01" tabindex="-1">Project 01</h3>
+<p><strong>The perfect wallet</strong></p>
+<ol>
+<li>current picture - what's he carrying in his bag/pocket/generally<br>
+alan key<br>
+iphone<br>
+keys<br>
+bag always on me - computer, charger, adapter,<br>
+once in a week carries, only plastic cards, IDs, license, credit cards, Germany specific (ID at all times), no cash - apple pay</li>
+</ol>
+<p>doesn't like to have a phone cover- looks cooler the natural look (natural/ruggedness)<br>
+climber (carries a hook) - like a holster</p>
+<p>things that distinctly go into bag packs vs in your pocket</p>
+<p>I rarely wear pants/shorts without pockets. PS - like the thing that goes around the shoulder rather than around the waist</p>
+<ul>
+<li>cool factor</li>
+</ul>
+<p><strong>security</strong> - stuff that are safe.. more precious stuff goes in the bag</p>
+<ol start="2">
+<li>commute behaviours / activity behaviours</li>
+</ol>
+<ul>
+<li>got a new bike</li>
+<li>real cyclists carry mini computer / instead of</li>
+<li>wishes: detachable and put on cycle</li>
+<li>bike fixing etc. isn't necessarily required</li>
+<li>low</li>
+</ul>
+<ol start="3">
+<li>what he wished he could carry</li>
+</ol>
+<ul>
+<li>if the wallet reduces the stuff that I can carry</li>
+<li>keys &amp; phones are absolute must</li>
+</ul>
+<ol start="4">
+<li>idea of a wallet? wish list?</li>
+</ol>
+<ul>
+<li>should never be able to forget it</li>
+<li>slim.</li>
+</ul>
+<p><strong>4 player model</strong> david kantor - framework</p>
+<p>the perspectives in brainstorming (everybody plays a bit of these roles)</p>
+<ul>
+<li>mover</li>
+<li>follower: (?)</li>
+<li>opposers</li>
+<li>bystander<br>
+these are more like tools to have in mind when the group is stuck. to have this on the conscious mind to be able to choose when to realise and pick this framework</li>
+</ul>
+<p><strong>decision making frameworks</strong><br>
+vote for (use these lenses)</p>
+<ol>
+<li>most effective</li>
+<li>most fun to prototype</li>
+<li>most useful / human-centred</li>
+<li>most time/cost effective</li>
+</ol>
+<p>decision matrices (use your own)</p>
+<ol>
+<li>low/high imact / effort</li>
+<li></li>
+</ol>
+<h3 id="reflect" tabindex="-1">Reflect</h3>
+<p>Govind, Siddhant</p>
+<p><strong>Start</strong></p>
+<ul>
+<li>going broader with our ideas (we did, but)</li>
+<li>should consiciously use the frameworks (again, we did, but these tools should be in the back-of-mind)</li>
+<li>[Govind] speak up more</li>
+<li>[Siddhant] be more direct</li>
+</ul>
+<p><strong>Stop</strong></p>
+<ul>
+<li>we should never complain about time (this programme is designed around it)</li>
+<li>not waste time on logistics (remote vs in-person)</li>
+<li>[vivek] do better illustration + drawing</li>
+</ul>
+<p><strong>Continue</strong></p>
+<ul>
+<li>we respected time and didn't feel short of it</li>
+<li>we divided our tasks/what-to-do really well. it was clear</li>
+<li>&quot;mover&quot; + &quot;opposer&quot; (Siddhanth)</li>
+<li>do more of &quot;mover&quot; (Govind)</li>
+<li>visulised very well (Govind)</li>
+<li>defining the questions well + aligning on the discussions well</li>
+<li>[Vivek] continue taking notes + pitch in &amp; fill the gaps</li>
+<li>[vivek] bring more good questions / perspectives</li>
+<li>[vivek] good at synthesisng ideas</li>
+</ul>
+<hr>
+<h2 id="day-04-feedbacks" tabindex="-1">Day 04 - Feedbacks</h2>
+<h3 id="feedback" tabindex="-1">Feedback</h3>
+<p>Feedback in context of organisation and teams that one has worked with. usually in this context, its a framework that I would use mostly post project / team-work. Its also good to keep the team contract in context/scale to measure for this discussion.</p>
+<p>context - the event you want to discuss about the feedback<br>
+observation - factual description of what occurred<br>
+impact - how it affected the team<br>
+next - suggestions for the future</p>
+<h3 id="prototypnig" tabindex="-1">Prototypnig</h3>
+<p>almost everything is re-designing than just designing from scratch. so does mish-mashing existing stuff together count as a prototype?<br>
+how does AI tools impact the process of prototyping?</p>
+<p>but prototyope is also a form of expression / visualisation / communication</p>
+<p>&quot;be more scrappy as possible&quot; - whatever exists is part of the prototype.</p>
+<blockquote>
+<p>Affordance</p>
+</blockquote>
+<h3 id="timeboxing" tabindex="-1">Timeboxing</h3>
+<p>8 switches with 2 states - 20 mins</p>
+<p>One tactic to get through to the goal is</p>
+<ol>
+<li>timeboxing</li>
+<li>pomodoro (focused sprints)</li>
+</ol>
+<p>use this when</p>
+<ol>
+<li>when we are stuck and want to unstuck</li>
+<li>want to create momentum</li>
+<li>when it's hard to focus on things and things are going to wild</li>
+<li>when time is of the essence / deadline</li>
+<li></li>
+</ol>
+<h3 id="project" tabindex="-1">Project</h3>
+<blockquote>
+<p>Design and prototype an experience that transcends the time scale of a human life.</p>
+</blockquote>
+<p>Audience should be able to experience this fully</p>
+<ul>
+<li>team contract (measures of success + points of frictions)</li>
+</ul>
+<p><strong>measure of success</strong></p>
+<ol>
+<li>anything &gt;= 100 years in human span</li>
+<li>there should be moving/transcendence of time</li>
+<li>experiencial - Momo should be able to experience it</li>
+</ol>
+<ul>
+<li>brainstorm</li>
+</ul>
+<ol>
+<li>chernobyl - elephant's foot</li>
+<li>waste production - diapers</li>
+<li>coal burning in Dhanbad</li>
+<li>natural shaping of statue/monuments + human interactions +</li>
+<li>Nature of PI -&gt; biggest prime -&gt; kosch -&gt; fibbonacci</li>
+<li>recusion (kosch tree, bacteria, cellular automata, random number generation)</li>
+<li>skate park thing ()</li>
+<li>items put inside the voyeger</li>
+<li>music a person sufferring through dimentia - collection of album (collection of things that are static). Interstellar soundtrack</li>
+</ol>
+<p><strong>10 mins</strong></p>
+<ol>
+<li>sound / music / audio / polyrhythm</li>
+<li>visual</li>
+<li>objects / collection of objects</li>
+<li>algorithms / fibbonacci / pi /</li>
+</ol>
+<ul>
+<li>combination of music + fibbonacci series -&gt; bpm + randomness</li>
+<li>birth &amp; death of star - show evolution of things that are beyond (bonsai taking)
+<ul>
+<li>eg: houdini magic of card</li>
+</ul>
+</li>
+<li>natural decay / or nature contributing to our planet</li>
+<li>interjection of us/user</li>
+</ul>
+<h3 id="vote" tabindex="-1">vote</h3>
+<p>2 x 2 matrix<br>
+dot vote</p>
+<ul>
+<li>
+<p>prototype</p>
+</li>
+<li>
+<p>finesse</p>
+</li>
+<li>
+<p>ppt*</p>
+</li>
+</ul>
+<p><strong>Our team Feedback</strong></p>
+<ul>
+<li>get to the point faster</li>
+<li>we had a hard time letting go of our personal ideas -&gt; it cost / showed in the narration</li>
+<li>we in some ways over emphasised</li>
+</ul>
+<p><strong>Notes / feedback to others - the weight of us</strong><br>
+the question was an assumption (how much would you - maybe you could have asked how much did/have-you)</p>
+<ul>
+<li>maybe you could have divided the grid into morning/noon/evening/night - and taken count of plastic objects people used during that time</li>
+<li></li>
+</ul>
+<p>Recipe library</p>
+<ul>
+<li>it's good to try things out if we are stuck at a particular version of the idea</li>
+<li></li>
+</ul>
+<p>&quot;I am here to make mistakes&quot; - &quot;experiment&quot;</p>
+<hr>
+<h1 id="my-take-practice" tabindex="-1">My Take / Practice</h1>
+<p>There were some useful frameworks that we were introduced to. In hindsight, I was able to relate to some of the situations I was in during my work, to see how I could have done it better.</p>
+<h3 id="on-ice-breakers" tabindex="-1">On Ice breakers</h3>
+<p>If the team members doesn't know eachother, use some ice breaking games to know each other. Take 2 - 3 mins to do</p>
+<ol>
+<li>where they are from</li>
+<li>what's their background and how they reached here</li>
+<li>what's their hobbies, stuff that they like</li>
+<li>find something common b/w you and them</li>
+</ol>
+<p>At times, for larger teams, there's also <strong>culture of scale</strong> where you scale yourselves based on a set of 20 questions</p>
+<ul>
+<li>ref: the culture map - erin meyer</li>
+<li>how to measure culture of an org/team? the authoer says it's multi dimensional<br>
+we learnt when people prefer to work vs who likes to work in silos vs teams</li>
+</ul>
+<p>When the team has just started to work together on a project, its probably a good idea to have a team contract. The idea is to put stuff on it that helps operate as a team better and know how they should operate. Stuff like</p>
+<ul>
+<li>what does success look like for us?</li>
+<li></li>
+</ul>
+<h3 id="on-brainstorming" tabindex="-1">On brainstorming</h3>
+<p>when you want to generate ideas, there are some stuff that are helpful</p>
+<ul>
+<li>Crazy8 - usually, timebox yourself for 8-10 mins and then come up with 8 - 10 ideas superfast</li>
+<li>RoundRobin - anotherway is to make an idea, hand it over to next person and let them twist and add their flavour to it</li>
+<li>Brainstorm Improv -</li>
+</ul>
+<p><strong>Some rules</strong></p>
+<ol>
+<li>be as visual as possible (this is almost like prototyping)</li>
+<li>go for quantity (this is really important to go bredth instead of depth)</li>
+<li>stay focused on the topic / define the success factors maybe / contract is good to have (make it while we are brainstorming maybe)</li>
+</ol>
+<ul>
+<li>Always think visually, draw it out, show it with existing objects or share references (but in context)</li>
+<li>When there's more than one in the group, it's a good idea to ask them about their idea of success for the project (for the self as well as for the group)</li>
+</ul>
+<h3 id="on-defining-a-direction" tabindex="-1">On defining a direction</h3>
+<p>this step is usually followed after a brainstorming session. Document or put it on paper in some form. Once it's out there, an easy way to decide is - use your team contract to define a scale on which you can vote your ideas on. and then each take votes on them. This method is <code>dot voting</code> and more quantity helps. After this is when the design process starts -&gt; defining <code>how might we</code> statements etc.</p>
+<h3 id="on-giving-constructive-feedback" tabindex="-1">On Giving constructive feedback</h3>
+<p>when trying to give feedback, categorise the points within 3 buckets i.e. start, stop &amp; continue - what should they start doing and stop doing and what should they continue doing. This gives them a more actionable way to take something and reflect on</p>
+<hr>
+<h1 id="claude-summary" tabindex="-1">Claude Summary</h1>
+<p>I took this as Week 1, since that's the file you have open: <a href="/404" class="internal-link">week-01-team-building.md</a>.</p>
+<h1 id="week-1-working-as-a-team" tabindex="-1">Week 1: Working as a team</h1>
+<p><strong>In a nutshell:</strong> Good teamwork can be designed. Get to know each other, agree on what success means, generate lots of ideas, choose with a method, build something scrappy, and reflect honestly.</p>
+<h2 id="1-building-the-team" tabindex="-1">1. Building the team</h2>
+<ul>
+<li><strong>Icebreakers:</strong> talk one-to-one for 3–4 minutes about where someone is from, their path here, their hobbies and something you share.</li>
+<li><strong>Culture scale:</strong> place yourselves on a set of 20 questions to see how people prefer to work, such as solo or in teams (ref: Erin Meyer's <em>The Culture Map</em>).</li>
+<li><strong>Tuckman's stages:</strong>
+<ul>
+<li><em>Forming:</em> get in sync on hopes, fears, roles and milestones.</li>
+<li><em>Storming:</em> conflict and disagreement.</li>
+<li><em>Norming:</em> trust, and awareness of each other's needs.</li>
+<li><em>Performing:</em> back in rhythm.</li>
+</ul>
+</li>
+<li><strong>Team contract:</strong> write down what success looks like and where friction might arise. You return to it when ideating, voting and giving feedback.</li>
+</ul>
+<h2 id="2-generating-ideas" tabindex="-1">2. Generating ideas</h2>
+<ul>
+<li><strong>Frame the question openly:</strong> &quot;a new coffee <em>experience</em>&quot; opens up more than &quot;a new coffee <em>cup</em>&quot;.</li>
+<li><strong>Methods:</strong> Crazy Eights (8 ideas in 8 minutes), Round Robin (each person builds on the last idea) and Brainstorm Improv (build ideas through discussion).</li>
+<li><strong>Rules:</strong> be visual, go for quantity and stay focused on the topic.</li>
+<li><strong>When stuck, use Kantor's four-player model:</strong> mover, follower, opposer and bystander. Everyone plays a bit of each, so notice which one is missing.</li>
+</ul>
+<h2 id="3-choosing-a-direction" tabindex="-1">3. Choosing a direction</h2>
+<ul>
+<li><strong>Dot voting</strong> through lenses: most effective, most fun to prototype, most human-centred, most time/cost effective.</li>
+<li><strong>2×2 matrices</strong>, such as impact vs effort.</li>
+<li>Use the success measures in your contract as the voting criteria.</li>
+</ul>
+<h2 id="4-prototyping" tabindex="-1">4. Prototyping</h2>
+<ul>
+<li>Be as scrappy as possible; whatever already exists can be part of the prototype.</li>
+<li>Prototypes are also a way to express, visualise and communicate.</li>
+<li><strong>Timebox or use pomodoros</strong> when you're stuck, unfocused, short on time or need momentum.</li>
+<li>Treat mistakes as experiments: &quot;I am here to make mistakes.&quot;</li>
+</ul>
+<h2 id="5-giving-feedback" tabindex="-1">5. Giving feedback</h2>
+<ul>
+<li><strong>Context → Observation → Impact → Next</strong> for a specific event.</li>
+<li><strong>Start / Stop / Continue</strong> for actionable reflection.</li>
+</ul>
+<h2 id="what-you-learnt-by-doing" tabindex="-1">What you learnt by doing</h2>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th></th>
+<th>Reflection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Going well</strong></td>
+<td>Clear division of work, respect for time, well-defined questions</td>
+</tr>
+<tr>
+<td><strong>Your strengths</strong></td>
+<td>Taking notes, filling gaps, asking good questions, synthesising ideas</td>
+</tr>
+<tr>
+<td><strong>Your growth area</strong></td>
+<td>Illustration and drawing</td>
+</tr>
+<tr>
+<td><strong>Team: do more</strong></td>
+<td>Go broader with ideas, use the frameworks consciously</td>
+</tr>
+<tr>
+<td><strong>Team: do less</strong></td>
+<td>Complaining about time, losing time to remote/in-person logistics</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>From the &quot;beyond a human lifetime&quot; project:</strong> get to the point faster, and let go of personal ideas sooner. Holding on to them showed in the narration. Your feedback to the other team was also a useful lesson: ask what people <em>did</em>, not what they <em>would</em> do, because the latter builds in an assumption.</p>
+<h2 id="loose-ends-in-your-notes" tabindex="-1">Loose ends in your notes</h2>
+<ul>
+<li>Storming has no guidance on what to do, Brainstorm Improv has only a line, and the team contract list in &quot;My Take&quot; stops after one point.</li>
+<li>&quot;My Take&quot; puts &quot;How might we&quot; <em>after</em> voting, but Day 3 uses it to frame the brainstorm.</li>
+<li>The last line on feedback cuts off at &quot;reflect on&quot;.</li>
+</ul>
+<p>I can do the same for weeks 2–8, or combine them all into one summary.</p>
+
+      
+      
+      
+      
+    </main>
+
+    
+    
+<div class="floating-actions floating-bottom-right">
+    <button type="button" class="page-panel-toggle page-panel-fab" aria-controls="page-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+        <i data-lucide="panel-right"></i>
+    </button>
+    
+</div>
+
+
+        <script>
+      if (window.location.hash) {
+        document.getElementById(window.location.hash.slice(1)).classList.add('referred');
+      }
+      window.addEventListener('hashchange', (evt) => {
+        const oldParts = evt.oldURL.split("#");
+        if (oldParts[1]) {
+          document.getElementById(oldParts[1]).classList.remove('referred');
+        }
+        const newParts = evt.newURL.split("#");
+        if (newParts[1]) {
+          document.getElementById(newParts[1]).classList.add('referred');
+        }
+      }, false);
+      const url_parts = window.location.href.split("#")
+      const url = url_parts[0];
+      const referrence = url_parts[1];
+      document.querySelectorAll(".cm-s-obsidian > *[id]").forEach(function (el) {
+        el.ondblclick = function(evt) {
+          const ref_url = url + '#' + evt.target.id
+          navigator.clipboard.writeText(ref_url);
+      }
+      });
+
+      
+    </script>
+    
+
+
+    
+    
+    
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer>
+  document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons({
+      attrs: { class: ['svg-icon'] }
+    });
+  });
+</script>
+
+    
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".obsidian-bases-views").forEach(function(container) {
+    var toggle = container.querySelector(".obsidian-bases-active-view");
+    var dropdown = container.querySelector(".obsidian-bases-dropdown");
+    var items = container.querySelectorAll(".obsidian-bases-dropdown-item");
+    var panels = container.querySelectorAll(".obsidian-bases-view-panel");
+    var nameEl = container.querySelector(".obsidian-bases-active-view-name");
+    var countEl = container.querySelector(".obsidian-bases-count-value");
+
+    if (!toggle || !dropdown) return;
+
+    // Toggle dropdown on click
+    toggle.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var open = dropdown.style.display !== "none";
+      dropdown.style.display = open ? "none" : "block";
+      toggle.setAttribute("aria-expanded", !open);
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener("click", function() {
+      dropdown.style.display = "none";
+      toggle.setAttribute("aria-expanded", "false");
+    });
+
+    // Switch view on item click
+    items.forEach(function(item) {
+      item.addEventListener("click", function(e) {
+        e.stopPropagation();
+        var idx = this.getAttribute("data-view-index");
+
+        // Update active states
+        items.forEach(function(el) { el.classList.remove("active"); });
+        this.classList.add("active");
+
+        // Switch panels
+        panels.forEach(function(p) { p.style.display = "none"; });
+        var target = container.querySelector('.obsidian-bases-view-panel[data-view-index="' + idx + '"]');
+        if (target) target.style.display = "block";
+
+        // Update toolbar button text and icon
+        var icon = this.querySelector(".obsidian-bases-view-icon");
+        var activeIcon = toggle.querySelector(".obsidian-bases-view-icon");
+        if (icon && activeIcon) activeIcon.replaceWith(icon.cloneNode(true));
+        if (nameEl) nameEl.textContent = this.textContent.trim();
+
+        // Update result count
+        if (countEl && target) {
+          var rows = target.querySelectorAll("tbody tr:not(.obsidian-base-group-row), .obsidian-base-card, .obsidian-base-list li");
+          countEl.textContent = rows.length;
+        }
+
+        // Close dropdown
+        dropdown.style.display = "none";
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  });
+
+  // Format date cells. The timestamps plugin formats .human-date spans with
+  // the garden's configured format when it's enabled; any left empty here
+  // get a locale format so date columns never render blank.
+  document.querySelectorAll(".obsidian-bases-views .human-date").forEach(function(el) {
+    if (el.textContent.trim() !== "") return;
+    var value = (el.getAttribute("data-date") || "").trim();
+    var dateOnly = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    // Date-only values are calendar days, not instants: build them in
+    // local time so the viewer's timezone can't shift the day
+    var date = dateOnly
+      ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+      : new Date(value);
+    if (isNaN(date.getTime())) {
+      el.textContent = value;
+      return;
+    }
+    var options = { year: "numeric", month: "short", day: "numeric" };
+    if (!dateOnly) {
+      options.hour = "numeric";
+      options.minute = "2-digit";
+    }
+    el.textContent = date.toLocaleString(undefined, options);
+  });
+
+  // Fill in dynamic date placeholders (today/now)
+  document.querySelectorAll(".bases-dynamic-date").forEach(function(el) {
+    var type = el.getAttribute("data-type");
+    var now = new Date();
+    if (type === "today") {
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      el.textContent = y + "-" + m + "-" + d;
+    } else if (type === "now") {
+      var y = now.getFullYear();
+      var m = String(now.getMonth() + 1).padStart(2, "0");
+      var d = String(now.getDate()).padStart(2, "0");
+      var h = String(now.getHours()).padStart(2, "0");
+      var min = String(now.getMinutes()).padStart(2, "0");
+      el.textContent = y + "-" + m + "-" + d + " " + h + ":" + min;
+    }
+  });
+});
+</script>
+
+    <style>
+  .excalidraw-svg .excalidraw-embedded-note-content {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    /* Same theming as the link preview tooltip, so the note content is
+       styled coherently with the rest of the site */
+    background: var(--background-primary);
+    color: var(--text-normal);
+    padding: 0.5em 1em;
+    font-size: 0.8em;
+    border: 1px solid var(--background-modifier-border, #e3e3e3);
+    border-radius: 4px;
+    box-sizing: border-box;
+    unicode-bidi: plaintext;
+  }
+</style>
+<script>
+  // Embedded notes inside Excalidraw drawings are published as same-origin
+  // iframes of the note's page. Like the link preview tooltip, extract just
+  // the note content from the loaded page and show that instead of the
+  // full framed page with all its UI.
+  window.addEventListener("load", function () {
+    document
+      .querySelectorAll("iframe.excalidraw-embedded-note")
+      .forEach(function (frame) {
+        function showNoteContent() {
+          var doc;
+          try {
+            doc = frame.contentDocument;
+          } catch (e) {
+            return;
+          }
+          if (!doc) return;
+
+          var content = doc.querySelector(".content");
+          if (!content) return;
+
+          var noteDiv = document.createElement("div");
+          noteDiv.className = "excalidraw-embedded-note-content";
+          noteDiv.innerHTML = content.innerHTML;
+          frame.parentNode.replaceChild(noteDiv, frame);
+        }
+
+        if (
+          frame.contentDocument &&
+          frame.contentDocument.readyState === "complete" &&
+          frame.contentDocument.querySelector(".content")
+        ) {
+          showNoteContent();
+        } else {
+          frame.addEventListener("load", showNoteContent);
+        }
+      });
+  });
+</script>
+
+  </body>
+</html>
